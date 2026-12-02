@@ -43,7 +43,6 @@
 #     show_history()
 
 
-
 import streamlit as st
 
 from auth import login_form, signup_form, logout
@@ -54,12 +53,9 @@ from pages.assistant import show_assistant
 from pages.history import show_history
 
 
-# ==================================================
 # PAGE CONFIGURATION
-# ==================================================
-
 st.set_page_config(
-    page_title="Document AI Assistant",
+    page_title="Document AI",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -68,10 +64,7 @@ st.set_page_config(
 init_db()
 
 
-# ==================================================
 # SESSION STATE
-# ==================================================
-
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
 
@@ -82,40 +75,33 @@ if "page" not in st.session_state:
     st.session_state.page = "Dashboard"
 
 
-# ==================================================
-# CUSTOM CSS
-# ==================================================
-
+# SKY BLUE AND BLACK DESIGN
 st.markdown("""
 <style>
 
-@import url(
-'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap'
-);
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-/* GLOBAL SETTINGS */
-
+/* GLOBAL */
 html, body, [class*="css"] {
     font-family: 'Poppins', sans-serif !important;
 }
 
 .stApp {
-    background: #EAF6FF !important;
-    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #87CEEB, #D9F3FF, #B9E8FA);
+    color: #000000 !important;
 }
 
 .block-container {
-    max-width: 1450px;
-    padding: 2rem 2.5rem 3rem 2.5rem;
-    animation: fadeIn 0.8s ease;
+    padding: 2rem 3rem;
+    max-width: 1500px;
+    animation: appear 0.7s ease;
 }
 
 /* ANIMATIONS */
-
-@keyframes fadeIn {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(15px);
     }
     to {
         opacity: 1;
@@ -123,451 +109,327 @@ html, body, [class*="css"] {
     }
 }
 
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+@keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
 }
 
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-5px);
-    }
+/* ALL TEXT BLACK */
+.stApp,
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp div,
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown span {
+    color: #000000;
 }
 
-@keyframes glow {
-    0%, 100% {
-        box-shadow: 0 5px 20px rgba(40, 127, 175, 0.15);
-    }
-    50% {
-        box-shadow: 0 8px 28px rgba(40, 127, 175, 0.32);
-    }
+h1, h2, h3, h4, h5, h6 {
+    color: #000000 !important;
+    font-weight: 800 !important;
+}
+
+.stMarkdown strong {
+    color: #000000 !important;
 }
 
 /* SIDEBAR */
-
 section[data-testid="stSidebar"] {
-    background: linear-gradient(
-        180deg,
-        #164B70,
-        #0B304D
-    ) !important;
-    border-right: 2px solid #A8DDF8;
+    background: #E1F5FE;
+    border-right: 2px solid #81D4FA;
 }
 
 section[data-testid="stSidebar"] > div {
     padding: 1.5rem 1rem;
 }
 
-/* SIDEBAR TEXT */
-
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] span,
-section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] h1,
-section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3 {
-    color: #FFFFFF !important;
-}
-
-/* Make all main text black */
-.stApp,
-.stApp p,
-.stApp span,
-.stApp label,
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h4,
-.stApp h5,
-.stApp h6,
-.stMarkdown,
-.stMarkdown p,
-.stMarkdown span,
-[data-testid="stMetricLabel"],
-[data-testid="stMetricValue"],
-[data-testid="stMetricDelta"] {
-    color: #000000 !important;
-}
-
-/* Sidebar text */
-[data-testid="stSidebar"],
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] label {
-    color: #000000 !important;
-}
-
-/* Input text */
-.stTextInput input,
-.stTextArea textarea,
-.stNumberInput input,
-.stSelectbox div,
-.stMultiSelect div {
-    color: #000000 !important;
-}
-
-/* Keep button text black */
-.stButton button {
-    color: #000000 !important;
-}
-/* BRAND CARD */
-
+/* SIDEBAR BRAND */
 .brand-box {
-    background: linear-gradient(
-        135deg,
-        #69C5F0,
-        #287FAF
-    );
-    padding: 25px 12px;
-    border-radius: 24px;
+    background: linear-gradient(135deg, #4FC3F7, #0288D1);
+    border-radius: 25px;
+    padding: 25px 15px;
     text-align: center;
-    margin-bottom: 28px;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
-    animation: slideIn 0.8s ease;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
 .brand-box h2 {
-    color: #FFFFFF !important;
-    font-size: 21px;
-    font-weight: 800;
+    color: #000000 !important;
+    font-size: 22px;
     margin: 0;
 }
 
 .brand-box p {
-    color: #FFFFFF !important;
-    font-size: 10px;
+    color: #000000 !important;
+    font-size: 11px;
     margin-top: 8px;
 }
 
-/* SIDEBAR NAVIGATION */
-
+/* SIDEBAR RADIO */
 section[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.20);
+    background: #FFFFFF;
+    border: 1px solid #B3E5FC;
+    padding: 12px 14px;
     border-radius: 30px;
-    padding: 12px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
     transition: all 0.3s ease;
 }
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #398FC1;
-    transform: translateX(4px);
+    border-color: #0288D1;
+    background: #B3E5FC;
 }
 
-/* GENERAL TEXT */
-
-.stApp p,
-.stApp span,
-.stApp li,
-.stApp label {
-    color: #FFFFFF;
-}
-
-/* HEADINGS */
-
-h1, h2, h3, h4, h5, h6 {
-    color: #FFFFFF !important;
-    font-family: 'Poppins', sans-serif !important;
-    font-weight: 700 !important;
-}
-
-/* PAGE HEADER */
-
+/* PAGE TITLE */
 .page-header {
-    background: linear-gradient(
-        120deg,
-        #164B70,
-        #287FAF
-    );
-    border: 1px solid #75BDE5;
-    border-radius: 25px;
-    padding: 26px 30px;
+    background: #FFFFFF;
+    border: 1px solid #B3E5FC;
+    border-left: 6px solid #0288D1;
+    border-radius: 20px;
+    padding: 25px 30px;
     margin-bottom: 28px;
-    box-shadow: 0 8px 25px rgba(23,83,125,0.18);
-    animation: fadeIn 0.7s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    animation: appear 0.7s ease;
 }
 
 .page-header h1 {
-    color: #FFFFFF !important;
-    font-size: 29px;
+    color: #000000 !important;
+    font-size: 30px;
     margin: 0;
 }
 
 .page-header p {
-    color: #FFFFFF !important;
-    font-size: 13px;
+    color: #000000 !important;
     margin-top: 8px;
 }
 
-/* HERO CARD */
-
+/* HERO */
 .hero-section {
-    background: linear-gradient(
-        135deg,
-        #164B70,
-        #287FAF
-    );
-    border: 1px solid #75BDE5;
+    background: linear-gradient(135deg, #81D4FA, #4FC3F7);
+    border: 1px solid #29B6F6;
     border-radius: 28px;
-    padding: 35px;
+    padding: 32px;
     margin-bottom: 25px;
-    box-shadow: 0 10px 28px rgba(23,83,125,0.18);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+    animation: appear 0.8s ease;
 }
 
 .hero-section h1 {
-    color: #FFFFFF !important;
+    color: #000000 !important;
     font-size: 32px;
 }
 
 .hero-section p {
-    color: #FFFFFF !important;
-}
-
-/* CENTERED DASHBOARD FRAME */
-
-.st-key-dashboard_frame {
-    background: linear-gradient(
-        145deg,
-        #164B70,
-        #287FAF
-    );
-    border: 2px solid #8BD4F5;
-    border-radius: 28px;
-    padding: 28px;
-    box-shadow: 0 12px 35px rgba(18,77,117,0.22);
-    animation: fadeIn 0.9s ease;
+    color: #000000 !important;
 }
 
 /* METRIC CARDS */
-
 div[data-testid="stMetric"] {
-    background: #287FAF;
-    border: 1px solid #91D4F5;
-    border-radius: 23px;
-    padding: 20px;
-    min-height: 125px;
+    background: #FFFFFF;
+    border: 1px solid #B3E5FC;
+    border-radius: 25px;
+    padding: 23px;
+    min-height: 130px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
     transition: all 0.3s ease;
 }
 
 div[data-testid="stMetric"]:hover {
-    transform: translateY(-5px);
-    animation: glow 1.5s infinite;
+    transform: translateY(-6px);
+    border-color: #0288D1;
+    box-shadow: 0 12px 25px rgba(2,136,209,0.15);
 }
 
 div[data-testid="stMetricLabel"],
 div[data-testid="stMetricValue"],
 div[data-testid="stMetricDelta"] {
-    color: #FFFFFF !important;
+    color: #000000 !important;
+    font-weight: 700;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 30px;
+    font-weight: 800;
 }
 
 /* CUSTOM CARDS */
-
 .custom-card {
-    background: #287FAF;
-    border: 1px solid #91D4F5;
-    border-radius: 23px;
-    padding: 23px;
-    margin-bottom: 18px;
+    background: #FFFFFF;
+    border: 1px solid #B3E5FC;
+    border-radius: 25px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
     transition: all 0.3s ease;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
 }
 
 .custom-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: #0288D1;
+    box-shadow: 0 12px 25px rgba(2,136,209,0.12);
 }
 
-/* CIRCULAR INDICATORS */
-
+/* CIRCULAR DASHBOARD ELEMENT */
 .circle-card {
     width: 145px;
     height: 145px;
-    border: 9px solid #A8DDF8;
-    border-top-color: #FFFFFF;
-    border-right-color: #FFFFFF;
+    border: 9px solid #B3E5FC;
+    border-top-color: #0288D1;
+    border-right-color: #0288D1;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin: 12px auto;
-    background: #287FAF;
-    animation: float 3s ease-in-out infinite;
+    margin: 10px auto;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(2,136,209,0.10);
+    animation: floatCard 3s ease-in-out infinite;
 }
 
 .circle-card h2 {
-    color: #FFFFFF !important;
+    color: #000000 !important;
     font-size: 27px;
     margin: 0;
 }
 
 .circle-card p {
-    color: #FFFFFF !important;
+    color: #000000 !important;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     margin: 0;
 }
 
 /* BUTTONS */
-
 .stButton > button {
-    background: #FFFFFF !important;
-    color: #164B70 !important;
-    border: 2px solid #FFFFFF !important;
-    border-radius: 30px !important;
-    padding: 11px 22px !important;
-    font-family: 'Poppins', sans-serif !important;
-    font-weight: 700 !important;
-    transition: all 0.3s ease !important;
+    background: #FFFFFF;
+    color: #000000 !important;
+    border: 2px solid #0288D1;
+    border-radius: 30px;
+    padding: 11px 22px;
+    font-weight: 700;
+    transition: all 0.3s ease;
 }
 
 .stButton > button:hover {
-    background: #5AB8E8 !important;
+    background: #0288D1;
     color: #FFFFFF !important;
-    border-color: #FFFFFF !important;
+    border-color: #0288D1;
     transform: translateY(-3px);
-    box-shadow: 0 7px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 6px 18px rgba(2,136,209,0.20);
 }
 
-/* INPUT FIELDS */
-
+/* INPUTS */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
 .stDateInput input {
     background: #FFFFFF !important;
-    color: #164B70 !important;
-    border: 2px solid #A8D7F0 !important;
-    border-radius: 13px !important;
-    font-family: 'Poppins', sans-serif !important;
+    color: #000000 !important;
+    border: 1px solid #81D4FA !important;
+    border-radius: 15px !important;
 }
 
-.stTextInput input::placeholder,
-.stTextArea textarea::placeholder {
-    color: #66869B !important;
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #0288D1 !important;
+    box-shadow: 0 0 0 2px rgba(2,136,209,0.15) !important;
 }
 
 /* SELECT BOX */
-
-div[data-baseweb="select"] > div {
+.stSelectbox div[data-baseweb="select"],
+.stMultiSelect div[data-baseweb="select"] {
     background: #FFFFFF !important;
-    border-radius: 13px !important;
+    color: #000000 !important;
 }
 
-/* FILE UPLOADER */
-
+/* FILE UPLOAD */
 div[data-testid="stFileUploader"] {
-    background: rgba(255,255,255,0.12);
-    border: 2px dashed #A5DDF8;
-    border-radius: 20px;
+    background: #FFFFFF;
+    border: 2px dashed #0288D1;
+    border-radius: 22px;
     padding: 20px;
 }
 
 /* TABS */
-
 .stTabs [data-baseweb="tab-list"] {
     gap: 12px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background: #287FAF;
-    border-radius: 20px;
-    color: #FFFFFF !important;
+    border-radius: 25px;
+    color: #000000 !important;
+    font-weight: 700;
 }
 
 .stTabs [aria-selected="true"] {
-    background: #164B70 !important;
-    color: #FFFFFF !important;
+    color: #000000 !important;
+    border-bottom-color: #0288D1 !important;
 }
 
-/* CHARTS */
+/* TABLE */
+div[data-testid="stDataFrame"] {
+    background: #FFFFFF;
+    border-radius: 18px;
+    border: 1px solid #B3E5FC;
+}
 
+/* CHART */
 div[data-testid="stPlotlyChart"] {
     background: #FFFFFF;
-    border: 1px solid #A8D7F0;
-    border-radius: 20px;
+    border: 1px solid #B3E5FC;
+    border-radius: 22px;
     padding: 12px;
 }
 
-/* DATA TABLE */
-
-div[data-testid="stDataFrame"] {
-    background: #FFFFFF;
-    border-radius: 17px;
-    overflow: hidden;
-}
-
 /* CHAT */
-
 div[data-testid="stChatMessage"] {
-    background: #287FAF;
-    border: 1px solid #91D4F5;
+    background: #FFFFFF;
+    border: 1px solid #B3E5FC;
     border-radius: 20px;
     padding: 15px;
 }
 
 /* ALERTS */
-
 div[data-testid="stAlert"] {
     border-radius: 15px;
 }
 
 /* EXPANDERS */
-
 .streamlit-expanderHeader {
-    background: #287FAF;
     border-radius: 15px;
-    color: #FFFFFF !important;
-}
-
-/* DIVIDER */
-
-hr {
-    border-color: #A8D7F0;
+    background: #FFFFFF;
+    color: #000000 !important;
+    font-weight: 700;
 }
 
 /* FOOTER */
-
 .footer {
     text-align: center;
-    color: #164B70 !important;
-    font-size: 12px;
+    color: #000000 !important;
     padding: 25px 0;
+    font-size: 12px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# ==================================================
 # LOGIN AND SIGNUP
-# ==================================================
-
 if not st.session_state.user_id:
 
     st.markdown("""
     <div class="hero-section">
-        <h1>🛡️ DOCUMENT AI</h1>
-        <p>
-            Intelligent Document Verification
-            and Analysis Platform
-        </p>
+        <h1>🛡️ Document AI</h1>
+        <p>Intelligent Document Verification and Analysis Platform</p>
     </div>
     """, unsafe_allow_html=True)
 
-    login_tab, signup_tab = st.tabs(
-        ["Login", "Create Account"]
-    )
+    login_tab, signup_tab = st.tabs(["Login", "Create Account"])
 
     with login_tab:
         login_form()
@@ -578,10 +440,7 @@ if not st.session_state.user_id:
     st.stop()
 
 
-# ==================================================
 # SIDEBAR
-# ==================================================
-
 with st.sidebar:
 
     st.markdown("""
@@ -603,12 +462,8 @@ with st.sidebar:
     selected_page = st.radio(
         "Navigation",
         list(pages.keys()),
-        index=list(pages.keys()).index(
-            st.session_state.page
-        ),
-        format_func=lambda page: (
-            f"{pages[page]}  {page}"
-        ),
+        index=list(pages.keys()).index(st.session_state.page),
+        format_func=lambda page: f"{pages[page]}  {page}",
         label_visibility="collapsed"
     )
 
@@ -621,10 +476,8 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="custom-card">
-            <p style="font-size:11px;">
-                LOGGED IN AS
-            </p>
-            <p style="font-weight:700;">
+            <p style="color:#000000;font-size:11px;">LOGGED IN AS</p>
+            <p style="color:#000000;font-weight:800;">
                 {st.session_state.user_email}
             </p>
         </div>
@@ -632,15 +485,12 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    if st.button("🚪 Logout", use_container_width=True):
+    if st.button("Logout", use_container_width=True):
         logout()
         st.rerun()
 
 
-# ==================================================
 # PAGE INFORMATION
-# ==================================================
-
 page_info = {
     "Dashboard": (
         "📊 Dashboard",
@@ -648,15 +498,15 @@ page_info = {
     ),
     "Verify Document": (
         "📄 Document Verification",
-        "Upload and analyze your documents securely."
+        "Upload and verify your documents securely."
     ),
     "Ask AI": (
         "🤖 AI Assistant",
-        "Get intelligent answers to your document questions."
+        "Ask questions and get intelligent document insights."
     ),
     "Report History": (
         "📁 Report History",
-        "View and manage your previous verification reports."
+        "Manage and review your previous verification reports."
     )
 }
 
@@ -673,49 +523,25 @@ st.markdown(
 )
 
 
-# ==================================================
 # PAGE ROUTING
-# ==================================================
-
 if st.session_state.page == "Dashboard":
-
-    left_space, center_area, right_space = st.columns(
-        [0.6, 8, 0.6]
-    )
-
-    with center_area:
-
-        with st.container(
-            border=True,
-            key="dashboard_frame"
-        ):
-            show_dashboard()
-
+    show_dashboard()
 
 elif st.session_state.page == "Verify Document":
-
     show_verification()
 
-
 elif st.session_state.page == "Ask AI":
-
     show_assistant()
 
-
 elif st.session_state.page == "Report History":
-
     show_history()
 
 
-# ==================================================
 # FOOTER
-# ==================================================
-
 st.markdown("""
 <div class="footer">
-    © 2026 Document AI Assistant
-    <br>
-    Smart • Secure • Intelligent
+    © 2026 Document AI | Intelligent Verification Platform
 </div>
 """, unsafe_allow_html=True)
+
 
