@@ -1,19 +1,49 @@
 
+# import os
+# from pathlib import Path
+# from dotenv import load_dotenv
+# from google import genai
+
+# BASE_DIR = Path(__file__).resolve().parent
+# load_dotenv(BASE_DIR / ".env", override=True)
+
+# API_KEY = os.getenv("GEMINI_API_KEY")
+# MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+
+# if not API_KEY:
+#     raise RuntimeError("GEMINI_API_KEY is missing from .env")
+
+# client = genai.Client(api_key=API_KEY)
+
 import os
 from pathlib import Path
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 
 BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env", override=True)
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+# Load local environment variables without overriding existing values
+load_dotenv(BASE_DIR / ".env")
+
+# Read API key from Streamlit Secrets or local .env
+API_KEY = (
+    st.secrets.get("GEMINI_API_KEY")
+    or os.getenv("GEMINI_API_KEY")
+)
+
+# Read model configuration
+MODEL = (
+    st.secrets.get("GEMINI_MODEL")
+    or os.getenv("GEMINI_MODEL")
+    or "gemini-4-hydrogen"
+)
 
 if not API_KEY:
-    raise RuntimeError("GEMINI_API_KEY is missing from .env")
+    raise RuntimeError("GEMINI_API_KEY is missing")
 
 client = genai.Client(api_key=API_KEY)
+
 
 SYSTEM_PROMPT = """
 You are an AI document verification assistant.
