@@ -178,6 +178,47 @@ section[data-testid="stSidebar"] h3 {
     color: #FFFFFF !important;
 }
 
+/* Make all main text black */
+.stApp,
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6,
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown span,
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"] {
+    color: #000000 !important;
+}
+
+/* Sidebar text */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #000000 !important;
+}
+
+/* Input text */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stSelectbox div,
+.stMultiSelect div {
+    color: #000000 !important;
+}
+
+/* Keep button text black */
+.stButton button {
+    color: #000000 !important;
+}
 /* BRAND CARD */
 
 .brand-box {
