@@ -53,12 +53,9 @@ from pages.assistant import show_assistant
 from pages.history import show_history
 
 
-# --------------------------------------------------
 # PAGE CONFIGURATION
-# --------------------------------------------------
-
 st.set_page_config(
-    page_title="Document AI | Verification System",
+    page_title="Document AI",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -67,10 +64,7 @@ st.set_page_config(
 init_db()
 
 
-# --------------------------------------------------
 # SESSION STATE
-# --------------------------------------------------
-
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
 
@@ -81,43 +75,32 @@ if "page" not in st.session_state:
     st.session_state.page = "Dashboard"
 
 
-# --------------------------------------------------
-# PROFESSIONAL WHITE AND RED THEME
-# --------------------------------------------------
-
+# PROFESSIONAL RED AND BLACK DESIGN
 st.markdown("""
 <style>
 
-/* IMPORT FONT */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* GLOBAL */
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif !important;
 }
 
 .stApp {
-    background: #F7F8FA;
-    color: #202124;
+    background: #FFFFFF;
+    color: #171717;
 }
 
-/* REMOVE STREAMLIT HEADER */
-header[data-testid="stHeader"] {
-    background: transparent;
-}
-
-/* MAIN CONTENT */
 .block-container {
-    padding: 2rem 3rem 3rem 3rem;
-    max-width: 1450px;
-    animation: fadeIn 0.7s ease;
+    padding: 2rem 3rem;
+    max-width: 1500px;
+    animation: appear 0.7s ease;
 }
 
-/* ANIMATIONS */
-@keyframes fadeIn {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(15px);
     }
     to {
         opacity: 1;
@@ -125,289 +108,304 @@ header[data-testid="stHeader"] {
     }
 }
 
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+@keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
 }
 
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(198,40,40,0.2); }
-    70% { box-shadow: 0 0 0 9px rgba(198,40,40,0); }
-    100% { box-shadow: 0 0 0 0 rgba(198,40,40,0); }
+/* ALL TEXT */
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li {
+    color: #242424;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #B71C1C !important;
+    font-weight: 800 !important;
+}
+
+.stMarkdown strong {
+    color: #171717;
 }
 
 /* SIDEBAR */
 section[data-testid="stSidebar"] {
-    background: #FFFFFF;
-    border-right: 1px solid #E8E8E8;
+    background: #FAFAFA;
+    border-right: 1px solid #EEEEEE;
 }
 
 section[data-testid="stSidebar"] > div {
     padding: 1.5rem 1rem;
 }
 
-/* SIDEBAR TEXT */
-section[data-testid="stSidebar"] * {
-    color: #292929;
-}
-
 /* SIDEBAR BRAND */
 .brand-box {
-    background: linear-gradient(135deg, #B71C1C, #E53935);
-    padding: 22px 15px;
-    border-radius: 15px;
+    background: #171717;
+    border-radius: 25px;
+    padding: 25px 15px;
     text-align: center;
-    color: white !important;
     margin-bottom: 25px;
-    box-shadow: 0 5px 18px rgba(198,40,40,0.20);
-    animation: slideIn 0.7s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
 .brand-box h2 {
-    color: white !important;
-    font-size: 21px;
+    color: #FFFFFF !important;
+    font-size: 22px;
     margin: 0;
-    font-weight: 800;
 }
 
 .brand-box p {
-    color: #FFECEC !important;
+    color: #FF7777 !important;
     font-size: 11px;
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
-/* HEADINGS */
-h1, h2, h3 {
-    color: #202124 !important;
-    font-weight: 750 !important;
-}
-
-h1 {
-    letter-spacing: -1px;
-}
-
-p {
-    color: #555B66;
-}
-
-/* HERO SECTION */
-.hero-section {
-    background: linear-gradient(120deg, #FFFFFF, #FFF3F3);
-    border: 1px solid #F0DADA;
-    border-left: 5px solid #C62828;
-    padding: 28px;
-    border-radius: 17px;
-    margin-bottom: 28px;
-    animation: fadeIn 0.8s ease;
-}
-
-.hero-section h1 {
-    color: #B71C1C !important;
-    font-size: 30px;
+/* SIDEBAR RADIO */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    padding: 12px 14px;
+    border-radius: 30px;
     margin-bottom: 8px;
+    transition: all 0.3s ease;
 }
 
-.hero-section p {
-    color: #626262;
-    font-size: 14px;
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    border-color: #C62828;
+    background: #FFF4F4;
 }
 
-/* PAGE HEADER */
+/* PAGE TITLE */
 .page-header {
-    border-bottom: 2px solid #EDEDED;
-    padding-bottom: 15px;
-    margin-bottom: 25px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-left: 6px solid #C62828;
+    border-radius: 20px;
+    padding: 25px 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.035);
 }
 
 .page-header h1 {
-    font-size: 30px;
     color: #B71C1C !important;
+    font-size: 30px;
+    margin: 0;
 }
 
-/* METRIC CARDS */
+.page-header p {
+    color: #333333 !important;
+    margin-top: 8px;
+}
+
+/* HERO */
+.hero-section {
+    background: linear-gradient(135deg, #171717, #343434);
+    border-radius: 28px;
+    padding: 32px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+}
+
+.hero-section h1 {
+    color: #FFFFFF !important;
+    font-size: 32px;
+}
+
+.hero-section p {
+    color: #F0F0F0 !important;
+}
+
+/* ROUNDED METRIC CARDS */
 div[data-testid="stMetric"] {
     background: #FFFFFF;
     border: 1px solid #EEEEEE;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+    border-radius: 25px;
+    padding: 23px;
+    min-height: 130px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.045);
     transition: all 0.3s ease;
 }
 
 div[data-testid="stMetric"]:hover {
-    transform: translateY(-5px);
-    border-color: #E57373;
-    box-shadow: 0 8px 20px rgba(198,40,40,0.09);
+    transform: translateY(-6px);
+    border-color: #D32F2F;
+    box-shadow: 0 12px 25px rgba(183,28,28,0.10);
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #777777;
-    font-weight: 600;
+    color: #333333 !important;
+    font-weight: 700;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #B71C1C;
+    color: #B71C1C !important;
+    font-size: 30px;
     font-weight: 800;
 }
 
-/* CUSTOM CARDS */
+/* CUSTOM DASHBOARD CARDS */
 .custom-card {
     background: #FFFFFF;
     border: 1px solid #EEEEEE;
-    border-radius: 15px;
-    padding: 23px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+    border-radius: 25px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.04);
     transition: all 0.3s ease;
 }
 
 .custom-card:hover {
-    transform: translateY(-4px);
-    border-color: #E57373;
-    box-shadow: 0 8px 22px rgba(198,40,40,0.08);
+    transform: translateY(-5px);
+    border-color: #D32F2F;
+    box-shadow: 0 12px 25px rgba(183,28,28,0.09);
+}
+
+/* CIRCULAR DASHBOARD ELEMENT */
+.circle-card {
+    width: 145px;
+    height: 145px;
+    border: 9px solid #F4DADA;
+    border-top-color: #C62828;
+    border-right-color: #C62828;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(183,28,28,0.08);
+}
+
+.circle-card h2 {
+    color: #B71C1C !important;
+    font-size: 27px;
+    margin: 0;
+}
+
+.circle-card p {
+    color: #222222 !important;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0;
 }
 
 /* BUTTONS */
 .stButton > button {
-    background: linear-gradient(135deg, #B71C1C, #E53935);
+    background: #B71C1C;
     color: #FFFFFF !important;
     border: none;
-    border-radius: 9px;
-    padding: 10px 22px;
+    border-radius: 30px;
+    padding: 11px 22px;
     font-weight: 700;
-    transition: all 0.25s ease;
+    transition: all 0.3s ease;
 }
 
 .stButton > button:hover {
-    background: linear-gradient(135deg, #8E0000, #C62828);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(198,40,40,0.2);
+    background: #171717;
+    color: #FFFFFF !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(183,28,28,0.2);
 }
 
-/* INPUT FIELDS */
+/* INPUTS */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
 .stDateInput input {
     background: #FFFFFF !important;
-    color: #202124 !important;
-    border: 1px solid #DADADA !important;
-    border-radius: 9px !important;
+    color: #171717 !important;
+    border: 1px solid #DDDDDD !important;
+    border-radius: 15px !important;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus {
     border-color: #C62828 !important;
-    box-shadow: 0 0 0 2px rgba(198,40,40,0.1) !important;
+    box-shadow: 0 0 0 2px rgba(198,40,40,0.10) !important;
 }
 
-/* SELECT BOX */
-div[data-baseweb="select"] > div {
-    background: #FFFFFF;
-    border-color: #DADADA;
-    border-radius: 9px;
-}
-
-/* FILE UPLOADER */
+/* FILE UPLOAD */
 div[data-testid="stFileUploader"] {
     background: #FFFFFF;
-    border: 2px dashed #E57373;
-    border-radius: 14px;
-    padding: 18px;
+    border: 2px dashed #D32F2F;
+    border-radius: 22px;
+    padding: 20px;
 }
 
 /* TABS */
 .stTabs [data-baseweb="tab-list"] {
     gap: 12px;
-    border-bottom: 1px solid #EAEAEA;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: #666666;
-    font-weight: 600;
+    border-radius: 25px;
+    color: #222222 !important;
+    font-weight: 700;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #C62828 !important;
-    border-bottom-color: #C62828 !important;
+    color: #B71C1C !important;
+    border-bottom-color: #B71C1C !important;
 }
 
-/* DATAFRAMES */
+/* TABLE */
 div[data-testid="stDataFrame"] {
     background: #FFFFFF;
+    border-radius: 18px;
     border: 1px solid #EEEEEE;
-    border-radius: 12px;
-    overflow: hidden;
 }
 
-/* CHARTS */
+/* CHART */
 div[data-testid="stPlotlyChart"] {
     background: #FFFFFF;
     border: 1px solid #EEEEEE;
-    border-radius: 14px;
+    border-radius: 22px;
     padding: 12px;
-}
-
-/* EXPANDERS */
-.streamlit-expanderHeader {
-    background: #FFFFFF;
-    border-radius: 9px;
-    color: #333333;
-    font-weight: 600;
-}
-
-/* ALERTS */
-div[data-testid="stAlert"] {
-    border-radius: 11px;
 }
 
 /* CHAT */
 div[data-testid="stChatMessage"] {
     background: #FFFFFF;
     border: 1px solid #EEEEEE;
-    border-radius: 13px;
-    padding: 12px;
-    margin-bottom: 10px;
+    border-radius: 20px;
+    padding: 15px;
 }
 
-/* PROGRESS */
-.stProgress > div > div > div {
-    background: #C62828;
+/* ALERTS */
+div[data-testid="stAlert"] {
+    border-radius: 15px;
 }
 
-/* DIVIDER */
-hr {
-    border-color: #EAEAEA;
+/* EXPANDERS */
+.streamlit-expanderHeader {
+    border-radius: 15px;
+    background: #FAFAFA;
+    font-weight: 700;
 }
 
 /* FOOTER */
 .footer {
     text-align: center;
-    color: #999999;
+    color: #777777 !important;
+    padding: 25px 0;
     font-size: 12px;
-    padding: 25px 0 10px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# LOGIN / SIGNUP
-# --------------------------------------------------
-
+# LOGIN AND SIGNUP
 if not st.session_state.user_id:
 
     st.markdown("""
     <div class="hero-section">
-        <h1>Document AI Verification System</h1>
-        <p>Smart document verification, intelligent analysis and secure document management.</p>
+        <h1>🛡️ Document AI</h1>
+        <p>Intelligent Document Verification and Analysis Platform</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -422,16 +420,13 @@ if not st.session_state.user_id:
     st.stop()
 
 
-# --------------------------------------------------
 # SIDEBAR
-# --------------------------------------------------
-
 with st.sidebar:
 
     st.markdown("""
     <div class="brand-box">
         <h2>🛡️ DOCUMENT AI</h2>
-        <p>INTELLIGENT VERIFICATION SYSTEM</p>
+        <p>SMART DOCUMENT VERIFICATION</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -445,7 +440,7 @@ with st.sidebar:
     }
 
     selected_page = st.radio(
-        "Go to",
+        "Navigation",
         list(pages.keys()),
         index=list(pages.keys()).index(st.session_state.page),
         format_func=lambda page: f"{pages[page]}  {page}",
@@ -461,10 +456,8 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="custom-card">
-            <p style="font-size:12px;color:#888;margin-bottom:5px;">
-                LOGGED IN AS
-            </p>
-            <p style="font-size:14px;font-weight:700;color:#B71C1C;">
+            <p style="color:#777777;font-size:11px;">LOGGED IN AS</p>
+            <p style="color:#B71C1C;font-weight:800;">
                 {st.session_state.user_email}
             </p>
         </div>
@@ -472,51 +465,45 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    if st.button("🚪 Logout", use_container_width=True):
+    if st.button("Logout", use_container_width=True):
         logout()
         st.rerun()
 
-    st.markdown("""
-    <div class="footer">
-        Document AI v1.0<br>
-        Secure • Smart • Reliable
-    </div>
-    """, unsafe_allow_html=True)
 
-
-# --------------------------------------------------
-# PAGE HEADER
-# --------------------------------------------------
-
-page_descriptions = {
-    "Dashboard": "Monitor document verification activity and system performance.",
-    "Verify Document": "Upload and analyze documents with intelligent verification.",
-    "Ask AI": "Interact with your AI assistant for document-related queries.",
-    "Report History": "Access your previous document verification reports."
+# PAGE INFORMATION
+page_info = {
+    "Dashboard": (
+        "📊 Dashboard",
+        "Your document verification overview and performance."
+    ),
+    "Verify Document": (
+        "📄 Document Verification",
+        "Upload and verify your documents securely."
+    ),
+    "Ask AI": (
+        "🤖 AI Assistant",
+        "Ask questions and get intelligent document insights."
+    ),
+    "Report History": (
+        "📁 Report History",
+        "Manage and review your previous verification reports."
+    )
 }
 
-page_icons = {
-    "Dashboard": "📊",
-    "Verify Document": "📄",
-    "Ask AI": "🤖",
-    "Report History": "📁"
-}
+title, description = page_info[st.session_state.page]
 
 st.markdown(
     f"""
     <div class="page-header">
-        <h1>{page_icons[st.session_state.page]} {st.session_state.page}</h1>
-        <p>{page_descriptions[st.session_state.page]}</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
     </div>
     """,
     unsafe_allow_html=True
 )
 
 
-# --------------------------------------------------
 # PAGE ROUTING
-# --------------------------------------------------
-
 if st.session_state.page == "Dashboard":
     show_dashboard()
 
@@ -530,15 +517,9 @@ elif st.session_state.page == "Report History":
     show_history()
 
 
-# --------------------------------------------------
 # FOOTER
-# --------------------------------------------------
-
 st.markdown("""
 <div class="footer">
-    © 2026 Document AI Verification System
-    | Powered by Artificial Intelligence
+    © 2026 Document AI | Intelligent Verification Platform
 </div>
 """, unsafe_allow_html=True)
-
-
