@@ -87,7 +87,7 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background: #111111 ! important ;
+    background: #ADD8E6 ! important ;
     color: #ADD8E6 !important;
 }
 
