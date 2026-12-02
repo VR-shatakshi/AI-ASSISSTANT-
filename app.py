@@ -68,7 +68,7 @@ init_db()
 
 
 # =====================================================
-# BLACK AND BLUE PROFESSIONAL DESIGN
+# BLACK YELLOW WHITE RED THEME
 # =====================================================
 
 st.markdown("""
@@ -77,19 +77,17 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg: #050810;
-    --sidebar: #080F1D;
-    --card: #0D1728;
-    --card2: #111F35;
-    --blue: #1677FF;
-    --blue2: #3B91FF;
-    --cyan: #62B6FF;
-    --border: #1C3556;
+    --bg: #080808;
+    --sidebar: #101010;
+    --card: #191919;
+    --card2: #222222;
+    --yellow: #FFD600;
+    --yellow2: #FFEA70;
+    --red: #FF4141;
     --white: #FFFFFF;
-    --muted: #9BB0CC;
+    --muted: #B8B8B8;
+    --border: #393939;
 }
-
-/* GLOBAL */
 
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
@@ -104,19 +102,17 @@ html, body, [class*="css"] {
     padding-top: 2rem;
     padding-bottom: 3rem;
     max-width: 1500px;
-    animation: pageIn 0.65s ease;
+    animation: pageIn 0.7s ease;
 }
 
-p, label, li {
-    color: var(--muted);
-}
-
-/* ANIMATIONS */
+/* =====================================================
+   ANIMATIONS
+===================================================== */
 
 @keyframes pageIn {
     from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
@@ -133,12 +129,21 @@ p, label, li {
     }
 }
 
-@keyframes blueGlow {
+@keyframes yellowGlow {
     0%, 100% {
-        box-shadow: 0 0 8px #1677FF22;
+        box-shadow: 0 0 8px #FFD60022;
     }
     50% {
-        box-shadow: 0 0 25px #1677FF66;
+        box-shadow: 0 0 25px #FFD60066;
+    }
+}
+
+@keyframes redGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px #FF414122;
+    }
+    50% {
+        box-shadow: 0 0 20px #FF414166;
     }
 }
 
@@ -154,48 +159,42 @@ p, label, li {
     }
 }
 
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.55;
-    }
-}
-
-/* SIDEBAR */
+/* =====================================================
+   SIDEBAR
+===================================================== */
 
 [data-testid="stSidebar"] {
     background: linear-gradient(
         180deg,
-        #080F1D,
-        #0B1930,
-        #080F1D
+        #101010,
+        #171717,
+        #0B0B0B
     );
-    border-right: 1px solid var(--border);
+    border-right: 1px solid #393939;
 }
 
 [data-testid="stSidebar"] * {
-    color: var(--white) !important;
+    color: white !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
     padding: 9px 12px;
     border-radius: 10px;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #1677FF30;
-    transform: translateX(3px);
+    background: #FFD60022;
+    transform: translateX(4px);
 }
 
-/* HEADINGS */
+/* =====================================================
+   HEADINGS
+===================================================== */
 
 h1, h2, h3, h4 {
-    color: var(--white) !important;
+    color: white !important;
     font-weight: 800 !important;
-    letter-spacing: -0.5px;
 }
 
 h1 {
@@ -210,107 +209,127 @@ h3 {
     font-size: 19px !important;
 }
 
-/* HERO */
+p, label {
+    color: var(--muted);
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
 
 .hero {
     background: linear-gradient(
         120deg,
-        #081225,
-        #123765,
-        #081225
+        #111111,
+        #29230A,
+        #111111
     );
     background-size: 200% 200%;
-    border: 1px solid #2368B4;
+    border: 1px solid #FFD600;
     border-radius: 20px;
-    padding: 35px;
-    margin-bottom: 25px;
+    padding: 38px;
+    margin-bottom: 28px;
     animation: gradientFlow 8s ease infinite, pageIn 0.8s ease;
-    box-shadow: 0 0 30px #1677FF20;
+    box-shadow: 0 0 28px #FFD60020;
 }
 
 .hero h1 {
-    font-size: 36px !important;
+    font-size: 37px !important;
+    color: white !important;
     margin-bottom: 8px;
 }
 
 .hero p {
-    color: #C1D8F6;
+    color: #E5DCA8;
     font-size: 15px;
 }
 
 .hero-icon {
-    font-size: 43px;
+    font-size: 46px;
     display: inline-block;
     animation: float 3s ease-in-out infinite;
 }
 
-/* PAGE HEADER */
+/* =====================================================
+   PAGE HEADER
+===================================================== */
 
 .page-header {
     padding: 8px 0 22px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #393939;
     margin-bottom: 25px;
     animation: pageIn 0.6s ease;
 }
 
-.page-header p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 5px;
+.page-header h1 {
+    color: white !important;
 }
 
-/* METRIC CARDS */
+.page-header p {
+    color: #B8B8B8;
+    font-size: 14px;
+}
+
+/* =====================================================
+   METRIC CARDS
+===================================================== */
 
 .metric-card {
-    background: linear-gradient(145deg, #11213A, #0A1424);
-    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #202020, #121212);
+    border: 1px solid #414141;
     border-radius: 16px;
     padding: 23px;
     min-height: 145px;
     position: relative;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: all 0.35s ease;
     animation: pageIn 0.7s ease;
 }
 
 .metric-card::before {
     content: "";
     position: absolute;
-    left: 0;
     top: 0;
+    left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #1677FF, #62B6FF);
+    background: linear-gradient(
+        90deg,
+        #FFD600,
+        #FFFFFF
+    );
 }
 
 .metric-card:hover {
     transform: translateY(-7px);
-    border-color: var(--cyan);
-    box-shadow: 0 8px 28px #1677FF35;
+    border-color: #FFD600;
+    box-shadow: 0 8px 25px #FFD60030;
 }
 
 .metric-icon {
-    font-size: 26px;
+    font-size: 27px;
     margin-bottom: 12px;
 }
 
 .metric-label {
-    color: var(--muted);
+    color: #B8B8B8;
     font-size: 13px;
 }
 
 .metric-value {
-    color: white;
+    color: #FFD600;
     font-size: 31px;
     font-weight: 800;
     margin-top: 8px;
 }
 
-/* PANELS */
+/* =====================================================
+   PANELS AND CARDS
+===================================================== */
 
 .panel {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: #191919;
+    border: 1px solid #393939;
     border-radius: 15px;
     padding: 22px;
     margin-bottom: 18px;
@@ -318,95 +337,99 @@ h3 {
 }
 
 .panel:hover {
-    border-color: #287DE0;
-    box-shadow: 0 0 20px #1677FF20;
+    border-color: #FFD600;
+    box-shadow: 0 0 20px #FFD60018;
 }
 
-/* BUTTONS */
+/* =====================================================
+   BUTTONS
+===================================================== */
 
 .stButton > button {
-    background: linear-gradient(110deg, #1265D8, #278AFF);
-    color: white !important;
-    border: 1px solid #55A5FF;
+    background: linear-gradient(
+        110deg,
+        #FFD600,
+        #FFEA70
+    );
+    color: #080808 !important;
+    border: 1px solid #FFE45C;
     border-radius: 10px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 10px 18px;
-    transition: all 0.25s ease;
+    transition: all 0.3s ease;
 }
 
 .stButton > button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 20px #1677FF70;
+    box-shadow: 0 0 20px #FFD60077;
+    background: #FFEA70;
 }
 
-/* INPUTS */
+/* =====================================================
+   INPUTS
+===================================================== */
 
 .stTextInput input,
 .stTextArea textarea,
 [data-baseweb="select"] > div {
-    background: #0D1728 !important;
+    background: #191919 !important;
     color: white !important;
-    border: 1px solid var(--border) !important;
+    border: 1px solid #454545 !important;
     border-radius: 10px !important;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus {
-    border-color: var(--cyan) !important;
-    box-shadow: 0 0 12px #1677FF44 !important;
+    border-color: #FFD600 !important;
+    box-shadow: 0 0 12px #FFD60044 !important;
 }
 
-/* SELECTBOX AND DROPDOWN */
-
-[data-baseweb="popover"],
-[data-baseweb="menu"] {
-    background: #111F35 !important;
-}
-
-[data-baseweb="menu"] * {
-    color: white !important;
-}
-
-/* UPLOADER */
+/* =====================================================
+   FILE UPLOADER
+===================================================== */
 
 [data-testid="stFileUploader"] {
-    background: #0D1728;
-    border: 1px dashed #3489F5;
+    background: #191919;
+    border: 1px dashed #FFD600;
     border-radius: 15px;
     padding: 15px;
     transition: all 0.3s ease;
 }
 
 [data-testid="stFileUploader"]:hover {
-    border-color: var(--cyan);
-    box-shadow: 0 0 20px #1677FF35;
+    border-color: #FFEA70;
+    box-shadow: 0 0 20px #FFD60030;
 }
 
-/* TABS */
+/* =====================================================
+   TABS
+===================================================== */
 
 .stTabs [data-baseweb="tab-list"] {
-    background: #0D1728;
-    border: 1px solid var(--border);
+    background: #191919;
+    border: 1px solid #393939;
     border-radius: 10px;
     padding: 5px;
     gap: 8px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: var(--muted);
+    color: #B8B8B8;
     border-radius: 8px;
 }
 
 .stTabs [aria-selected="true"] {
-    color: var(--cyan) !important;
-    background: #1677FF22 !important;
+    color: #FFD600 !important;
+    background: #FFD60018 !important;
 }
 
-/* CHAT */
+/* =====================================================
+   CHAT
+===================================================== */
 
 [data-testid="stChatMessage"] {
-    background: #0D1728;
-    border: 1px solid var(--border);
+    background: #191919;
+    border: 1px solid #393939;
     border-radius: 14px;
     padding: 12px;
     margin-bottom: 12px;
@@ -414,67 +437,77 @@ h3 {
 }
 
 [data-testid="stChatInput"] {
-    border: 1px solid #287DE0;
+    border: 1px solid #FFD600;
     border-radius: 12px;
 }
 
-/* CHARTS */
+/* =====================================================
+   GRAPHS
+===================================================== */
 
 [data-testid="stPlotlyChart"] {
-    background: #0D1728;
-    border: 1px solid var(--border);
+    background: #191919;
+    border: 1px solid #393939;
     border-radius: 15px;
     padding: 10px;
     transition: 0.3s ease;
 }
 
 [data-testid="stPlotlyChart"]:hover {
-    border-color: #3489F5;
-    box-shadow: 0 0 20px #1677FF25;
+    border-color: #FFD600;
+    box-shadow: 0 0 20px #FFD60020;
 }
 
-/* TABLES */
+/* =====================================================
+   TABLES
+===================================================== */
 
 [data-testid="stDataFrame"] {
-    border: 1px solid var(--border);
+    border: 1px solid #393939;
     border-radius: 12px;
-    overflow: hidden;
 }
 
-/* PROGRESS */
+/* =====================================================
+   PROGRESS
+===================================================== */
 
 .stProgress > div > div > div {
-    background: linear-gradient(90deg, #1265D8, #62B6FF);
+    background: linear-gradient(
+        90deg,
+        #FFD600,
+        #FFFFFF
+    );
 }
 
-/* EXPANDERS */
+/* =====================================================
+   EXPANDERS
+===================================================== */
 
 [data-testid="stExpander"] {
-    background: #0D1728;
-    border: 1px solid var(--border);
+    background: #191919;
+    border: 1px solid #393939;
     border-radius: 12px;
 }
 
-/* ALERTS */
+/* =====================================================
+   ALERTS
+===================================================== */
 
 [data-testid="stAlert"] {
     border-radius: 12px;
-    border: 1px solid var(--border);
 }
 
-/* DIVIDERS */
+/* =====================================================
+   DIVIDERS
+===================================================== */
 
 hr {
-    border-color: var(--border);
+    border-color: #393939;
 }
 
-/* CAPTIONS */
-
-.stCaption {
-    color: var(--muted) !important;
-}
-
-/* FOOTER */
+/* =====================================================
+   FOOTER
+===================================================== */
 
 footer {
     visibility: hidden;
@@ -496,7 +529,7 @@ if "user_email" not in st.session_state:
 
 
 # =====================================================
-# LOGIN AND SIGNUP PAGE
+# LOGIN PAGE
 # =====================================================
 
 if not st.session_state.user_id:
@@ -544,7 +577,7 @@ with st.sidebar:
         <div class="hero-icon">🛡️</div>
         <h2 style="font-size:23px;">DOCUMENT AI</h2>
         <p style="font-size:11px;">
-            INTELLIGENT VERIFICATION PLATFORM
+            INTELLIGENT VERIFICATION
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -568,15 +601,7 @@ with st.sidebar:
 
     st.caption("ACCOUNT DETAILS")
 
-    st.markdown(
-        f"""
-        <div class="panel">
-            <p style="font-size:11px;">SIGNED IN AS</p>
-            <strong>{st.session_state.user_email}</strong>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.write(st.session_state.user_email)
 
     if st.button("🚪 LOG OUT", use_container_width=True):
         logout()
@@ -624,28 +649,24 @@ st.markdown(
 
 
 # =====================================================
-# PAGE CONTENT
+# PAGE ROUTING
 # =====================================================
 
 if page == "Dashboard":
-
     show_dashboard()
 
 elif page == "Verify Document":
-
     show_verification()
 
 elif page == "Ask AI":
-
     show_assistant()
 
 elif page == "Report History":
-
     show_history()
 
 
 # =====================================================
-# BOTTOM FOOTER
+# FOOTER
 # =====================================================
 
 st.markdown("""
@@ -653,9 +674,9 @@ st.markdown("""
     text-align:center;
     padding:25px 5px 5px 5px;
     margin-top:35px;
-    border-top:1px solid #1C3556;
+    border-top:1px solid #393939;
 ">
-    <p style="font-size:12px; color:#7189A8;">
+    <p style="font-size:12px; color:#A0A0A0;">
         🛡️ DOCUMENT AI · INTELLIGENT DOCUMENT VERIFICATION
     </p>
 </div>
