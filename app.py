@@ -53,10 +53,12 @@ from pages.assistant import show_assistant
 from pages.history import show_history
 
 
+# =====================================================
 # PAGE CONFIGURATION
+# =====================================================
 
 st.set_page_config(
-    page_title="Document AI",
+    page_title="Document AI | Smart Verification",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -65,7 +67,9 @@ st.set_page_config(
 init_db()
 
 
-# BLACK AND BLUE PROFESSIONAL THEME
+# =====================================================
+# BLACK AND BLUE PROFESSIONAL DESIGN
+# =====================================================
 
 st.markdown("""
 <style>
@@ -73,39 +77,63 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --background: #05080F;
-    --sidebar: #080D18;
-    --card: #0D1626;
+    --bg: #050810;
+    --sidebar: #080F1D;
+    --card: #0D1728;
+    --card2: #111F35;
     --blue: #1677FF;
-    --light-blue: #55A5FF;
-    --border: #1B3558;
-    --text: #FFFFFF;
-    --muted: #91A5C2;
+    --blue2: #3B91FF;
+    --cyan: #62B6FF;
+    --border: #1C3556;
+    --white: #FFFFFF;
+    --muted: #9BB0CC;
 }
+
+/* GLOBAL */
 
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
 }
 
 .stApp {
-    background: var(--background);
-    color: var(--text);
+    background: var(--bg);
+    color: var(--white);
 }
 
-/* PAGE ANIMATION */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+    animation: pageIn 0.65s ease;
+}
 
-@keyframes pageEnter {
-    0% {
+p, label, li {
+    color: var(--muted);
+}
+
+/* ANIMATIONS */
+
+@keyframes pageIn {
+    from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(16px);
     }
-    100% {
+    to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@keyframes glow {
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes blueGlow {
     0%, 100% {
         box-shadow: 0 0 8px #1677FF22;
     }
@@ -114,16 +142,7 @@ html, body, [class*="css"] {
     }
 }
 
-@keyframes floating {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-}
-
-@keyframes gradientMove {
+@keyframes gradientFlow {
     0% {
         background-position: 0% 50%;
     }
@@ -135,233 +154,324 @@ html, body, [class*="css"] {
     }
 }
 
-.block-container {
-    padding-top: 2rem;
-    animation: pageEnter 0.7s ease;
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
 }
 
 /* SIDEBAR */
 
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #080D18, #0B1930);
+    background: linear-gradient(
+        180deg,
+        #080F1D,
+        #0B1930,
+        #080F1D
+    );
     border-right: 1px solid var(--border);
 }
 
 [data-testid="stSidebar"] * {
-    color: white !important;
+    color: var(--white) !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: 9px 12px;
     border-radius: 10px;
-    padding: 7px;
     transition: 0.25s ease;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #1677FF33;
+    background: #1677FF30;
+    transform: translateX(3px);
 }
 
 /* HEADINGS */
 
-h1, h2, h3 {
-    color: white !important;
+h1, h2, h3, h4 {
+    color: var(--white) !important;
     font-weight: 800 !important;
+    letter-spacing: -0.5px;
 }
 
-p {
-    color: var(--muted);
+h1 {
+    font-size: 32px !important;
 }
 
-/* HERO SECTION */
+h2 {
+    font-size: 24px !important;
+}
+
+h3 {
+    font-size: 19px !important;
+}
+
+/* HERO */
 
 .hero {
-    position: relative;
-    overflow: hidden;
-    padding: 42px;
-    border-radius: 20px;
     background: linear-gradient(
         120deg,
-        #080F1F,
-        #102D55,
-        #07162B
+        #081225,
+        #123765,
+        #081225
     );
     background-size: 200% 200%;
-    animation: gradientMove 8s ease infinite, pageEnter 0.8s ease;
-    border: 1px solid #2366B8;
-    box-shadow: 0 0 35px #1677FF22;
-    margin-bottom: 28px;
+    border: 1px solid #2368B4;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+    animation: gradientFlow 8s ease infinite, pageIn 0.8s ease;
+    box-shadow: 0 0 30px #1677FF20;
 }
 
 .hero h1 {
     font-size: 36px !important;
-    margin-bottom: 10px;
-    color: white !important;
+    margin-bottom: 8px;
 }
 
 .hero p {
+    color: #C1D8F6;
     font-size: 15px;
-    color: #B7D4FA;
 }
 
 .hero-icon {
-    font-size: 48px;
-    animation: floating 3s ease-in-out infinite;
+    font-size: 43px;
     display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    padding: 8px 0 22px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+    animation: pageIn 0.6s ease;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
 }
 
 /* METRIC CARDS */
 
 .metric-card {
-    background: linear-gradient(145deg, #101D32, #0A1220);
-    border: 1px solid #1B3558;
+    background: linear-gradient(145deg, #11213A, #0A1424);
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 23px;
     min-height: 145px;
-    transition: all 0.35s ease;
-    animation: pageEnter 0.7s ease;
     position: relative;
     overflow: hidden;
+    transition: all 0.3s ease;
+    animation: pageIn 0.7s ease;
 }
 
-.metric-card:before {
+.metric-card::before {
     content: "";
     position: absolute;
-    top: 0;
     left: 0;
-    height: 3px;
+    top: 0;
     width: 100%;
-    background: linear-gradient(90deg, #1677FF, #55A5FF);
+    height: 3px;
+    background: linear-gradient(90deg, #1677FF, #62B6FF);
 }
 
 .metric-card:hover {
-    transform: translateY(-8px);
-    border-color: #55A5FF;
-    box-shadow: 0 0 25px #1677FF44;
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: 0 8px 28px #1677FF35;
 }
 
 .metric-icon {
-    font-size: 27px;
+    font-size: 26px;
     margin-bottom: 12px;
 }
 
 .metric-label {
+    color: var(--muted);
     font-size: 13px;
-    color: #91A5C2;
 }
 
 .metric-value {
-    font-size: 32px;
     color: white;
+    font-size: 31px;
     font-weight: 800;
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
-/* CONTENT CARDS */
+/* PANELS */
 
 .panel {
-    background: #0D1626;
-    border: 1px solid #1B3558;
-    border-radius: 16px;
-    padding: 23px;
-    transition: 0.3s ease;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: all 0.3s ease;
 }
 
 .panel:hover {
     border-color: #287DE0;
-    box-shadow: 0 0 20px #1677FF22;
+    box-shadow: 0 0 20px #1677FF20;
 }
 
 /* BUTTONS */
 
 .stButton > button {
     background: linear-gradient(110deg, #1265D8, #278AFF);
-    background-size: 200% 200%;
     color: white !important;
     border: 1px solid #55A5FF;
     border-radius: 10px;
-    padding: 10px 18px;
     font-weight: 700;
-    transition: all 0.3s ease;
+    padding: 10px 18px;
+    transition: all 0.25s ease;
 }
 
 .stButton > button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 20px #1677FF77;
-    background-position: right center;
+    box-shadow: 0 0 20px #1677FF70;
 }
 
 /* INPUTS */
 
 .stTextInput input,
-.stTextArea textarea {
-    background: #0D1626 !important;
+.stTextArea textarea,
+[data-baseweb="select"] > div {
+    background: #0D1728 !important;
     color: white !important;
-    border: 1px solid #1B3558 !important;
+    border: 1px solid var(--border) !important;
     border-radius: 10px !important;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus {
-    border-color: #55A5FF !important;
-    box-shadow: 0 0 12px #1677FF55 !important;
+    border-color: var(--cyan) !important;
+    box-shadow: 0 0 12px #1677FF44 !important;
 }
 
-/* FILE UPLOADER */
+/* SELECTBOX AND DROPDOWN */
+
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background: #111F35 !important;
+}
+
+[data-baseweb="menu"] * {
+    color: white !important;
+}
+
+/* UPLOADER */
 
 [data-testid="stFileUploader"] {
-    background: #0D1626;
-    border: 1px dashed #287DE0;
-    border-radius: 14px;
+    background: #0D1728;
+    border: 1px dashed #3489F5;
+    border-radius: 15px;
     padding: 15px;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 [data-testid="stFileUploader"]:hover {
-    border-color: #55A5FF;
-    box-shadow: 0 0 20px #1677FF33;
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px #1677FF35;
 }
 
 /* TABS */
 
 .stTabs [data-baseweb="tab-list"] {
-    background: #0D1626;
+    background: #0D1728;
+    border: 1px solid var(--border);
     border-radius: 10px;
+    padding: 5px;
     gap: 8px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: #91A5C2;
+    color: var(--muted);
+    border-radius: 8px;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #55A5FF !important;
-}
-
-/* DIVIDERS */
-
-hr {
-    border-color: #1B3558;
-}
-
-/* PROGRESS */
-
-.stProgress > div > div > div {
-    background: linear-gradient(90deg, #1265D8, #55A5FF);
+    color: var(--cyan) !important;
+    background: #1677FF22 !important;
 }
 
 /* CHAT */
 
 [data-testid="stChatMessage"] {
-    background: #0D1626;
-    border: 1px solid #1B3558;
+    background: #0D1728;
+    border: 1px solid var(--border);
     border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    animation: pageIn 0.4s ease;
 }
 
-/* DATA TABLE */
+[data-testid="stChatInput"] {
+    border: 1px solid #287DE0;
+    border-radius: 12px;
+}
+
+/* CHARTS */
+
+[data-testid="stPlotlyChart"] {
+    background: #0D1728;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 10px;
+    transition: 0.3s ease;
+}
+
+[data-testid="stPlotlyChart"]:hover {
+    border-color: #3489F5;
+    box-shadow: 0 0 20px #1677FF25;
+}
+
+/* TABLES */
 
 [data-testid="stDataFrame"] {
-    border: 1px solid #1B3558;
+    border: 1px solid var(--border);
     border-radius: 12px;
+    overflow: hidden;
+}
+
+/* PROGRESS */
+
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, #1265D8, #62B6FF);
+}
+
+/* EXPANDERS */
+
+[data-testid="stExpander"] {
+    background: #0D1728;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* ALERTS */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--border);
+}
+
+/* CAPTIONS */
+
+.stCaption {
+    color: var(--muted) !important;
 }
 
 /* FOOTER */
@@ -374,7 +484,9 @@ footer {
 """, unsafe_allow_html=True)
 
 
+# =====================================================
 # SESSION STATE
+# =====================================================
 
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
@@ -383,7 +495,9 @@ if "user_email" not in st.session_state:
     st.session_state.user_email = None
 
 
-# LOGIN SCREEN
+# =====================================================
+# LOGIN AND SIGNUP PAGE
+# =====================================================
 
 if not st.session_state.user_id:
 
@@ -407,7 +521,7 @@ if not st.session_state.user_id:
         st.caption("Access your secure document workspace.")
 
         login_tab, signup_tab = st.tabs(
-            ["LOGIN", "CREATE ACCOUNT"]
+            ["🔐 LOGIN", "✨ CREATE ACCOUNT"]
         )
 
         with login_tab:
@@ -419,26 +533,28 @@ if not st.session_state.user_id:
     st.stop()
 
 
-# SIDEBAR
+# =====================================================
+# SIDEBAR NAVIGATION
+# =====================================================
 
 with st.sidebar:
 
     st.markdown("""
     <div style="text-align:center; padding:20px 5px;">
         <div class="hero-icon">🛡️</div>
-        <h2 style="font-size:22px;">DOCUMENT AI</h2>
+        <h2 style="font-size:23px;">DOCUMENT AI</h2>
         <p style="font-size:11px;">
-            INTELLIGENT VERIFICATION
+            INTELLIGENT VERIFICATION PLATFORM
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     st.divider()
 
-    st.caption("NAVIGATION")
+    st.caption("MAIN MENU")
 
     page = st.radio(
-        "Menu",
+        "Navigation",
         [
             "Dashboard",
             "Verify Document",
@@ -450,59 +566,98 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("ACCOUNT")
-    st.write(st.session_state.user_email)
+    st.caption("ACCOUNT DETAILS")
 
-    if st.button("LOG OUT", use_container_width=True):
+    st.markdown(
+        f"""
+        <div class="panel">
+            <p style="font-size:11px;">SIGNED IN AS</p>
+            <strong>{st.session_state.user_email}</strong>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    if st.button("🚪 LOG OUT", use_container_width=True):
         logout()
         st.rerun()
 
 
-# PAGE TITLES
+# =====================================================
+# PAGE HEADERS
+# =====================================================
 
 page_details = {
     "Dashboard": (
         "Dashboard Overview",
-        "Monitor your document verification performance."
+        "Monitor your document verification performance.",
+        "📊"
     ),
     "Verify Document": (
         "Document Verification",
-        "Upload and analyze your documents."
+        "Upload, analyze and verify your documents.",
+        "📄"
     ),
     "Ask AI": (
         "AI Assistant",
-        "Get intelligent assistance with your documents."
+        "Get intelligent assistance with your documents.",
+        "🤖"
     ),
     "Report History": (
-        "Report History",
-        "Access your previous verification reports."
+        "Verification History",
+        "Explore your previous document verification reports.",
+        "📁"
     )
 }
 
-title, subtitle = page_details[page]
+title, subtitle, page_icon = page_details[page]
 
 st.markdown(
     f"""
-    <div style="margin-bottom:28px;">
-        <h1 style="font-size:32px;">{title}</h1>
-        <p style="font-size:14px;">{subtitle}</p>
+    <div class="page-header">
+        <h1>{page_icon} {title}</h1>
+        <p>{subtitle}</p>
     </div>
     """,
     unsafe_allow_html=True
 )
 
 
-# PAGE ROUTING
+# =====================================================
+# PAGE CONTENT
+# =====================================================
 
 if page == "Dashboard":
+
     show_dashboard()
 
 elif page == "Verify Document":
+
     show_verification()
 
 elif page == "Ask AI":
+
     show_assistant()
 
 elif page == "Report History":
+
     show_history()
+
+
+# =====================================================
+# BOTTOM FOOTER
+# =====================================================
+
+st.markdown("""
+<div style="
+    text-align:center;
+    padding:25px 5px 5px 5px;
+    margin-top:35px;
+    border-top:1px solid #1C3556;
+">
+    <p style="font-size:12px; color:#7189A8;">
+        🛡️ DOCUMENT AI · INTELLIGENT DOCUMENT VERIFICATION
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
