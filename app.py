@@ -43,7 +43,10 @@
 #     show_history()
 
 
+
 import streamlit as st
+import base64
+from pathlib import Path
 
 from auth import login_form, signup_form, logout
 from database import init_db
@@ -64,6 +67,38 @@ st.set_page_config(
 init_db()
 
 
+# LOAD BACKGROUND IMAGE
+BASE_DIR = Path(__file__).parent
+BACKGROUND_PATH = BASE_DIR / "assets" / "background.png"
+
+background_style = """
+background: linear-gradient(
+    rgba(210, 240, 255, 0.48),
+    rgba(210, 240, 255, 0.48)
+);
+"""
+
+if BACKGROUND_PATH.exists():
+    with open(BACKGROUND_PATH, "rb") as image_file:
+        encoded_image = base64.b64encode(
+            image_file.read()
+        ).decode()
+
+    background_style = f"""
+    background-image:
+        linear-gradient(
+            rgba(210, 240, 255, 0.48),
+            rgba(210, 240, 255, 0.48)
+        ),
+        url("data:image/png;base64,{encoded_image}");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    """
+
+
 # SESSION STATE
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
@@ -75,206 +110,200 @@ if "page" not in st.session_state:
     st.session_state.page = "Dashboard"
 
 
-# SKY BLUE AND BLACK DESIGN
-st.markdown("""
+# DESIGN AND STYLING
+st.markdown(f"""
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 /* GLOBAL */
-html, body, [class*="css"] {
+html, body, [class*="css"] {{
     font-family: 'Poppins', sans-serif !important;
-}
+}}
 
-.stApp {
-    background: linear-gradient(135deg, #87CEEB, #D9F3FF, #B9E8FA);
+.stApp {{
+    {background_style}
     color: #000000 !important;
-}
+}}
 
-.block-container {
+/* MAIN CONTENT */
+.block-container {{
     padding: 2rem 3rem;
     max-width: 1500px;
     animation: appear 0.7s ease;
-}
+}}
 
 /* ANIMATIONS */
-@keyframes appear {
-    from {
+@keyframes appear {{
+    from {{
         opacity: 0;
         transform: translateY(15px);
-    }
-    to {
+    }}
+    to {{
         opacity: 1;
         transform: translateY(0);
-    }
-}
+    }}
+}}
 
-@keyframes floatCard {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-    100% { transform: translateY(0); }
-}
+@keyframes floatCard {{
+    0% {{ transform: translateY(0); }}
+    50% {{ transform: translateY(-4px); }}
+    100% {{ transform: translateY(0); }}
+}}
 
-/* ALL TEXT BLACK */
-.stApp,
+/* GENERAL TEXT */
 .stApp p,
 .stApp span,
 .stApp label,
 .stApp li,
-.stApp div,
-.stMarkdown,
-.stMarkdown p,
-.stMarkdown span {
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6 {{
     color: #000000;
-}
+}}
 
-h1, h2, h3, h4, h5, h6 {
+.stMarkdown strong {{
     color: #000000 !important;
-    font-weight: 800 !important;
-}
-
-.stMarkdown strong {
-    color: #000000 !important;
-}
+}}
 
 /* SIDEBAR */
-section[data-testid="stSidebar"] {
-    background: #E1F5FE;
+section[data-testid="stSidebar"] {{
+    background: rgba(225, 245, 254, 0.96);
     border-right: 2px solid #81D4FA;
-}
+}}
 
-section[data-testid="stSidebar"] > div {
+section[data-testid="stSidebar"] > div {{
     padding: 1.5rem 1rem;
-}
+}}
 
-/* SIDEBAR BRAND */
-.brand-box {
-    background: linear-gradient(135deg, #4FC3F7, #0288D1);
+/* BRAND */
+.brand-box {{
+    background: linear-gradient(135deg, #81D4FA, #29B6F6);
+    border: 1px solid #0288D1;
     border-radius: 25px;
     padding: 25px 15px;
     text-align: center;
     margin-bottom: 25px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
+}}
 
-.brand-box h2 {
+.brand-box h2 {{
     color: #000000 !important;
     font-size: 22px;
     margin: 0;
-}
+}}
 
-.brand-box p {
+.brand-box p {{
     color: #000000 !important;
     font-size: 11px;
     margin-top: 8px;
-}
+}}
 
-/* SIDEBAR RADIO */
-section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+/* SIDEBAR NAVIGATION */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {{
     background: #FFFFFF;
     border: 1px solid #B3E5FC;
     padding: 12px 14px;
     border-radius: 30px;
     margin-bottom: 8px;
     transition: all 0.3s ease;
-}
+}}
 
-section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
     border-color: #0288D1;
     background: #B3E5FC;
-}
+}}
 
-/* PAGE TITLE */
-.page-header {
-    background: #FFFFFF;
+/* PAGE HEADER */
+.page-header {{
+    background: rgba(255, 255, 255, 0.94);
     border: 1px solid #B3E5FC;
     border-left: 6px solid #0288D1;
     border-radius: 20px;
     padding: 25px 30px;
     margin-bottom: 28px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
     animation: appear 0.7s ease;
-}
+}}
 
-.page-header h1 {
+.page-header h1 {{
     color: #000000 !important;
     font-size: 30px;
     margin: 0;
-}
+}}
 
-.page-header p {
+.page-header p {{
     color: #000000 !important;
     margin-top: 8px;
-}
+}}
 
-/* HERO */
-.hero-section {
-    background: linear-gradient(135deg, #81D4FA, #4FC3F7);
+/* HERO SECTION */
+.hero-section {{
+    background: rgba(129, 212, 250, 0.94);
     border: 1px solid #29B6F6;
     border-radius: 28px;
     padding: 32px;
     margin-bottom: 25px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.10);
     animation: appear 0.8s ease;
-}
+}}
 
-.hero-section h1 {
+.hero-section h1,
+.hero-section p {{
     color: #000000 !important;
-    font-size: 32px;
-}
-
-.hero-section p {
-    color: #000000 !important;
-}
+}}
 
 /* METRIC CARDS */
-div[data-testid="stMetric"] {
-    background: #FFFFFF;
+div[data-testid="stMetric"] {{
+    background: rgba(255,255,255,0.95);
     border: 1px solid #B3E5FC;
     border-radius: 25px;
     padding: 23px;
     min-height: 130px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.06);
     transition: all 0.3s ease;
-}
+}}
 
-div[data-testid="stMetric"]:hover {
+div[data-testid="stMetric"]:hover {{
     transform: translateY(-6px);
     border-color: #0288D1;
     box-shadow: 0 12px 25px rgba(2,136,209,0.15);
-}
+}}
 
 div[data-testid="stMetricLabel"],
 div[data-testid="stMetricValue"],
-div[data-testid="stMetricDelta"] {
+div[data-testid="stMetricDelta"] {{
     color: #000000 !important;
     font-weight: 700;
-}
+}}
 
-div[data-testid="stMetricValue"] {
+div[data-testid="stMetricValue"] {{
     font-size: 30px;
     font-weight: 800;
-}
+}}
 
 /* CUSTOM CARDS */
-.custom-card {
-    background: #FFFFFF;
+.custom-card {{
+    background: rgba(255,255,255,0.95);
     border: 1px solid #B3E5FC;
     border-radius: 25px;
     padding: 25px;
     margin-bottom: 20px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.05);
     transition: all 0.3s ease;
-}
+}}
 
-.custom-card:hover {
+.custom-card:hover {{
     transform: translateY(-5px);
     border-color: #0288D1;
     box-shadow: 0 12px 25px rgba(2,136,209,0.12);
-}
+}}
 
-/* CIRCULAR DASHBOARD ELEMENT */
-.circle-card {
+/* CIRCULAR ELEMENTS */
+.circle-card {{
     width: 145px;
     height: 145px;
     border: 9px solid #B3E5FC;
@@ -289,23 +318,15 @@ div[data-testid="stMetricValue"] {
     background: #FFFFFF;
     box-shadow: 0 5px 20px rgba(2,136,209,0.10);
     animation: floatCard 3s ease-in-out infinite;
-}
+}}
 
-.circle-card h2 {
+.circle-card h2,
+.circle-card p {{
     color: #000000 !important;
-    font-size: 27px;
-    margin: 0;
-}
-
-.circle-card p {
-    color: #000000 !important;
-    font-size: 11px;
-    font-weight: 700;
-    margin: 0;
-}
+}}
 
 /* BUTTONS */
-.stButton > button {
+.stButton > button {{
     background: #FFFFFF;
     color: #000000 !important;
     border: 2px solid #0288D1;
@@ -313,107 +334,102 @@ div[data-testid="stMetricValue"] {
     padding: 11px 22px;
     font-weight: 700;
     transition: all 0.3s ease;
-}
+}}
 
-.stButton > button:hover {
+.stButton > button:hover {{
     background: #0288D1;
     color: #FFFFFF !important;
     border-color: #0288D1;
     transform: translateY(-3px);
     box-shadow: 0 6px 18px rgba(2,136,209,0.20);
-}
+}}
 
 /* INPUTS */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
-.stDateInput input {
+.stDateInput input {{
     background: #FFFFFF !important;
     color: #000000 !important;
     border: 1px solid #81D4FA !important;
     border-radius: 15px !important;
-}
+}}
 
 .stTextInput input:focus,
-.stTextArea textarea:focus {
+.stTextArea textarea:focus {{
     border-color: #0288D1 !important;
     box-shadow: 0 0 0 2px rgba(2,136,209,0.15) !important;
-}
+}}
 
 /* SELECT BOX */
 .stSelectbox div[data-baseweb="select"],
-.stMultiSelect div[data-baseweb="select"] {
+.stMultiSelect div[data-baseweb="select"] {{
     background: #FFFFFF !important;
     color: #000000 !important;
-}
+}}
 
-/* FILE UPLOAD */
-div[data-testid="stFileUploader"] {
-    background: #FFFFFF;
+/* FILE UPLOADER */
+div[data-testid="stFileUploader"] {{
+    background: rgba(255,255,255,0.96);
     border: 2px dashed #0288D1;
     border-radius: 22px;
     padding: 20px;
-}
+}}
 
 /* TABS */
-.stTabs [data-baseweb="tab-list"] {
+.stTabs [data-baseweb="tab-list"] {{
     gap: 12px;
-}
+}}
 
-.stTabs [data-baseweb="tab"] {
+.stTabs [data-baseweb="tab"] {{
     border-radius: 25px;
     color: #000000 !important;
     font-weight: 700;
-}
+}}
 
-.stTabs [aria-selected="true"] {
+.stTabs [aria-selected="true"] {{
     color: #000000 !important;
     border-bottom-color: #0288D1 !important;
-}
+}}
 
 /* TABLE */
-div[data-testid="stDataFrame"] {
+div[data-testid="stDataFrame"] {{
     background: #FFFFFF;
     border-radius: 18px;
     border: 1px solid #B3E5FC;
-}
+}}
 
 /* CHART */
-div[data-testid="stPlotlyChart"] {
-    background: #FFFFFF;
+div[data-testid="stPlotlyChart"] {{
+    background: rgba(255,255,255,0.96);
     border: 1px solid #B3E5FC;
     border-radius: 22px;
     padding: 12px;
-}
+}}
 
 /* CHAT */
-div[data-testid="stChatMessage"] {
-    background: #FFFFFF;
+div[data-testid="stChatMessage"] {{
+    background: rgba(255,255,255,0.96);
     border: 1px solid #B3E5FC;
     border-radius: 20px;
     padding: 15px;
-}
-
-/* ALERTS */
-div[data-testid="stAlert"] {
-    border-radius: 15px;
-}
+}}
 
 /* EXPANDERS */
-.streamlit-expanderHeader {
+.streamlit-expanderHeader {{
     border-radius: 15px;
     background: #FFFFFF;
     color: #000000 !important;
     font-weight: 700;
-}
+}}
 
 /* FOOTER */
-.footer {
+.footer {{
     text-align: center;
     color: #000000 !important;
     padding: 25px 0;
     font-size: 12px;
-}
+}}
 
 </style>
 """, unsafe_allow_html=True)
@@ -429,7 +445,9 @@ if not st.session_state.user_id:
     </div>
     """, unsafe_allow_html=True)
 
-    login_tab, signup_tab = st.tabs(["Login", "Create Account"])
+    login_tab, signup_tab = st.tabs(
+        ["Login", "Create Account"]
+    )
 
     with login_tab:
         login_form()
@@ -462,7 +480,9 @@ with st.sidebar:
     selected_page = st.radio(
         "Navigation",
         list(pages.keys()),
-        index=list(pages.keys()).index(st.session_state.page),
+        index=list(pages.keys()).index(
+            st.session_state.page
+        ),
         format_func=lambda page: f"{pages[page]}  {page}",
         label_visibility="collapsed"
     )
@@ -476,7 +496,9 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="custom-card">
-            <p style="color:#000000;font-size:11px;">LOGGED IN AS</p>
+            <p style="color:#000000;font-size:11px;">
+                LOGGED IN AS
+            </p>
             <p style="color:#000000;font-weight:800;">
                 {st.session_state.user_email}
             </p>
@@ -543,5 +565,3 @@ st.markdown("""
     © 2026 Document AI | Intelligent Verification Platform
 </div>
 """, unsafe_allow_html=True)
-
-
