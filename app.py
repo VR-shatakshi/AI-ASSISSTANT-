@@ -55,7 +55,7 @@ from pages.history import show_history
 
 # PAGE CONFIGURATION
 st.set_page_config(
-    page_title="Document AI",
+    page_title="Document AI Assisstant ",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -87,7 +87,7 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background: #FFFFFF;
+    background: #111111;
     color: #171717;
 }
 
