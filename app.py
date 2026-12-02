@@ -123,12 +123,12 @@ html, body, [class*="css"] {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    color: #B71C1C !important;
+    color: #111111 !important;
     font-weight: 800 !important;
 }
 
 .stMarkdown strong {
-    color: #171717;
+    color: #111111;
 }
 
 /* SIDEBAR */
