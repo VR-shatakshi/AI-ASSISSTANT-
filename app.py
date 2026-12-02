@@ -53,12 +53,12 @@ from pages.assistant import show_assistant
 from pages.history import show_history
 
 
-# =====================================================
+# --------------------------------------------------
 # PAGE CONFIGURATION
-# =====================================================
+# --------------------------------------------------
 
 st.set_page_config(
-    page_title="Document AI | Smart Verification",
+    page_title="Document AI | Verification System",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -67,459 +67,9 @@ st.set_page_config(
 init_db()
 
 
-# =====================================================
-# BLACK YELLOW WHITE RED THEME
-# =====================================================
-
-st.markdown("""
-<style>
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-    --bg: #080808;
-    --sidebar: #101010;
-    --card: #191919;
-    --card2: #222222;
-    --yellow: #FFD600;
-    --yellow2: #FFEA70;
-    --red: #FF4141;
-    --white: #FFFFFF;
-    --muted: #B8B8B8;
-    --border: #393939;
-}
-
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
-}
-
-.stApp {
-    background: var(--bg);
-    color: var(--white);
-}
-
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    max-width: 1500px;
-    animation: pageIn 0.7s ease;
-}
-
-/* =====================================================
-   ANIMATIONS
-===================================================== */
-
-@keyframes pageIn {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-7px);
-    }
-}
-
-@keyframes yellowGlow {
-    0%, 100% {
-        box-shadow: 0 0 8px #FFD60022;
-    }
-    50% {
-        box-shadow: 0 0 25px #FFD60066;
-    }
-}
-
-@keyframes redGlow {
-    0%, 100% {
-        box-shadow: 0 0 5px #FF414122;
-    }
-    50% {
-        box-shadow: 0 0 20px #FF414166;
-    }
-}
-
-@keyframes gradientFlow {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-/* =====================================================
-   SIDEBAR
-===================================================== */
-
-[data-testid="stSidebar"] {
-    background: linear-gradient(
-        180deg,
-        #101010,
-        #171717,
-        #0B0B0B
-    );
-    border-right: 1px solid #393939;
-}
-
-[data-testid="stSidebar"] * {
-    color: white !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    padding: 9px 12px;
-    border-radius: 10px;
-    transition: all 0.25s ease;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #FFD60022;
-    transform: translateX(4px);
-}
-
-/* =====================================================
-   HEADINGS
-===================================================== */
-
-h1, h2, h3, h4 {
-    color: white !important;
-    font-weight: 800 !important;
-}
-
-h1 {
-    font-size: 32px !important;
-}
-
-h2 {
-    font-size: 24px !important;
-}
-
-h3 {
-    font-size: 19px !important;
-}
-
-p, label {
-    color: var(--muted);
-}
-
-/* =====================================================
-   HERO SECTION
-===================================================== */
-
-.hero {
-    background: linear-gradient(
-        120deg,
-        #111111,
-        #29230A,
-        #111111
-    );
-    background-size: 200% 200%;
-    border: 1px solid #FFD600;
-    border-radius: 20px;
-    padding: 38px;
-    margin-bottom: 28px;
-    animation: gradientFlow 8s ease infinite, pageIn 0.8s ease;
-    box-shadow: 0 0 28px #FFD60020;
-}
-
-.hero h1 {
-    font-size: 37px !important;
-    color: white !important;
-    margin-bottom: 8px;
-}
-
-.hero p {
-    color: #E5DCA8;
-    font-size: 15px;
-}
-
-.hero-icon {
-    font-size: 46px;
-    display: inline-block;
-    animation: float 3s ease-in-out infinite;
-}
-
-/* =====================================================
-   PAGE HEADER
-===================================================== */
-
-.page-header {
-    padding: 8px 0 22px 0;
-    border-bottom: 1px solid #393939;
-    margin-bottom: 25px;
-    animation: pageIn 0.6s ease;
-}
-
-.page-header h1 {
-    color: white !important;
-}
-
-.page-header p {
-    color: #B8B8B8;
-    font-size: 14px;
-}
-
-/* =====================================================
-   METRIC CARDS
-===================================================== */
-
-.metric-card {
-    background: linear-gradient(145deg, #202020, #121212);
-    border: 1px solid #414141;
-    border-radius: 16px;
-    padding: 23px;
-    min-height: 145px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.35s ease;
-    animation: pageIn 0.7s ease;
-}
-
-.metric-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(
-        90deg,
-        #FFD600,
-        #FFFFFF
-    );
-}
-
-.metric-card:hover {
-    transform: translateY(-7px);
-    border-color: #FFD600;
-    box-shadow: 0 8px 25px #FFD60030;
-}
-
-.metric-icon {
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.metric-label {
-    color: #B8B8B8;
-    font-size: 13px;
-}
-
-.metric-value {
-    color: #FFD600;
-    font-size: 31px;
-    font-weight: 800;
-    margin-top: 8px;
-}
-
-/* =====================================================
-   PANELS AND CARDS
-===================================================== */
-
-.panel {
-    background: #191919;
-    border: 1px solid #393939;
-    border-radius: 15px;
-    padding: 22px;
-    margin-bottom: 18px;
-    transition: all 0.3s ease;
-}
-
-.panel:hover {
-    border-color: #FFD600;
-    box-shadow: 0 0 20px #FFD60018;
-}
-
-/* =====================================================
-   BUTTONS
-===================================================== */
-
-.stButton > button {
-    background: linear-gradient(
-        110deg,
-        #FFD600,
-        #FFEA70
-    );
-    color: #080808 !important;
-    border: 1px solid #FFE45C;
-    border-radius: 10px;
-    font-weight: 800;
-    padding: 10px 18px;
-    transition: all 0.3s ease;
-}
-
-.stButton > button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px #FFD60077;
-    background: #FFEA70;
-}
-
-/* =====================================================
-   INPUTS
-===================================================== */
-
-.stTextInput input,
-.stTextArea textarea,
-[data-baseweb="select"] > div {
-    background: #191919 !important;
-    color: white !important;
-    border: 1px solid #454545 !important;
-    border-radius: 10px !important;
-}
-
-.stTextInput input:focus,
-.stTextArea textarea:focus {
-    border-color: #FFD600 !important;
-    box-shadow: 0 0 12px #FFD60044 !important;
-}
-
-/* =====================================================
-   FILE UPLOADER
-===================================================== */
-
-[data-testid="stFileUploader"] {
-    background: #191919;
-    border: 1px dashed #FFD600;
-    border-radius: 15px;
-    padding: 15px;
-    transition: all 0.3s ease;
-}
-
-[data-testid="stFileUploader"]:hover {
-    border-color: #FFEA70;
-    box-shadow: 0 0 20px #FFD60030;
-}
-
-/* =====================================================
-   TABS
-===================================================== */
-
-.stTabs [data-baseweb="tab-list"] {
-    background: #191919;
-    border: 1px solid #393939;
-    border-radius: 10px;
-    padding: 5px;
-    gap: 8px;
-}
-
-.stTabs [data-baseweb="tab"] {
-    color: #B8B8B8;
-    border-radius: 8px;
-}
-
-.stTabs [aria-selected="true"] {
-    color: #FFD600 !important;
-    background: #FFD60018 !important;
-}
-
-/* =====================================================
-   CHAT
-===================================================== */
-
-[data-testid="stChatMessage"] {
-    background: #191919;
-    border: 1px solid #393939;
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 12px;
-    animation: pageIn 0.4s ease;
-}
-
-[data-testid="stChatInput"] {
-    border: 1px solid #FFD600;
-    border-radius: 12px;
-}
-
-/* =====================================================
-   GRAPHS
-===================================================== */
-
-[data-testid="stPlotlyChart"] {
-    background: #191919;
-    border: 1px solid #393939;
-    border-radius: 15px;
-    padding: 10px;
-    transition: 0.3s ease;
-}
-
-[data-testid="stPlotlyChart"]:hover {
-    border-color: #FFD600;
-    box-shadow: 0 0 20px #FFD60020;
-}
-
-/* =====================================================
-   TABLES
-===================================================== */
-
-[data-testid="stDataFrame"] {
-    border: 1px solid #393939;
-    border-radius: 12px;
-}
-
-/* =====================================================
-   PROGRESS
-===================================================== */
-
-.stProgress > div > div > div {
-    background: linear-gradient(
-        90deg,
-        #FFD600,
-        #FFFFFF
-    );
-}
-
-/* =====================================================
-   EXPANDERS
-===================================================== */
-
-[data-testid="stExpander"] {
-    background: #191919;
-    border: 1px solid #393939;
-    border-radius: 12px;
-}
-
-/* =====================================================
-   ALERTS
-===================================================== */
-
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-/* =====================================================
-   DIVIDERS
-===================================================== */
-
-hr {
-    border-color: #393939;
-}
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer {
-    visibility: hidden;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# =====================================================
+# --------------------------------------------------
 # SESSION STATE
-# =====================================================
+# --------------------------------------------------
 
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
@@ -527,158 +77,468 @@ if "user_id" not in st.session_state:
 if "user_email" not in st.session_state:
     st.session_state.user_email = None
 
+if "page" not in st.session_state:
+    st.session_state.page = "Dashboard"
 
-# =====================================================
-# LOGIN PAGE
-# =====================================================
+
+# --------------------------------------------------
+# PROFESSIONAL WHITE AND RED THEME
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+
+/* IMPORT FONT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* GLOBAL */
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background: #F7F8FA;
+    color: #202124;
+}
+
+/* REMOVE STREAMLIT HEADER */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* MAIN CONTENT */
+.block-container {
+    padding: 2rem 3rem 3rem 3rem;
+    max-width: 1450px;
+    animation: fadeIn 0.7s ease;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(198,40,40,0.2); }
+    70% { box-shadow: 0 0 0 9px rgba(198,40,40,0); }
+    100% { box-shadow: 0 0 0 0 rgba(198,40,40,0); }
+}
+
+/* SIDEBAR */
+section[data-testid="stSidebar"] {
+    background: #FFFFFF;
+    border-right: 1px solid #E8E8E8;
+}
+
+section[data-testid="stSidebar"] > div {
+    padding: 1.5rem 1rem;
+}
+
+/* SIDEBAR TEXT */
+section[data-testid="stSidebar"] * {
+    color: #292929;
+}
+
+/* SIDEBAR BRAND */
+.brand-box {
+    background: linear-gradient(135deg, #B71C1C, #E53935);
+    padding: 22px 15px;
+    border-radius: 15px;
+    text-align: center;
+    color: white !important;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(198,40,40,0.20);
+    animation: slideIn 0.7s ease;
+}
+
+.brand-box h2 {
+    color: white !important;
+    font-size: 21px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.brand-box p {
+    color: #FFECEC !important;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+    color: #202124 !important;
+    font-weight: 750 !important;
+}
+
+h1 {
+    letter-spacing: -1px;
+}
+
+p {
+    color: #555B66;
+}
+
+/* HERO SECTION */
+.hero-section {
+    background: linear-gradient(120deg, #FFFFFF, #FFF3F3);
+    border: 1px solid #F0DADA;
+    border-left: 5px solid #C62828;
+    padding: 28px;
+    border-radius: 17px;
+    margin-bottom: 28px;
+    animation: fadeIn 0.8s ease;
+}
+
+.hero-section h1 {
+    color: #B71C1C !important;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.hero-section p {
+    color: #626262;
+    font-size: 14px;
+}
+
+/* PAGE HEADER */
+.page-header {
+    border-bottom: 2px solid #EDEDED;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #B71C1C !important;
+}
+
+/* METRIC CARDS */
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+    transition: all 0.3s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-5px);
+    border-color: #E57373;
+    box-shadow: 0 8px 20px rgba(198,40,40,0.09);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #777777;
+    font-weight: 600;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #B71C1C;
+    font-weight: 800;
+}
+
+/* CUSTOM CARDS */
+.custom-card {
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+    transition: all 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-4px);
+    border-color: #E57373;
+    box-shadow: 0 8px 22px rgba(198,40,40,0.08);
+}
+
+/* BUTTONS */
+.stButton > button {
+    background: linear-gradient(135deg, #B71C1C, #E53935);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 22px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, #8E0000, #C62828);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(198,40,40,0.2);
+}
+
+/* INPUT FIELDS */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stDateInput input {
+    background: #FFFFFF !important;
+    color: #202124 !important;
+    border: 1px solid #DADADA !important;
+    border-radius: 9px !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #C62828 !important;
+    box-shadow: 0 0 0 2px rgba(198,40,40,0.1) !important;
+}
+
+/* SELECT BOX */
+div[data-baseweb="select"] > div {
+    background: #FFFFFF;
+    border-color: #DADADA;
+    border-radius: 9px;
+}
+
+/* FILE UPLOADER */
+div[data-testid="stFileUploader"] {
+    background: #FFFFFF;
+    border: 2px dashed #E57373;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+/* TABS */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 12px;
+    border-bottom: 1px solid #EAEAEA;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #666666;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #C62828 !important;
+    border-bottom-color: #C62828 !important;
+}
+
+/* DATAFRAMES */
+div[data-testid="stDataFrame"] {
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* CHARTS */
+div[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* EXPANDERS */
+.streamlit-expanderHeader {
+    background: #FFFFFF;
+    border-radius: 9px;
+    color: #333333;
+    font-weight: 600;
+}
+
+/* ALERTS */
+div[data-testid="stAlert"] {
+    border-radius: 11px;
+}
+
+/* CHAT */
+div[data-testid="stChatMessage"] {
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+/* PROGRESS */
+.stProgress > div > div > div {
+    background: #C62828;
+}
+
+/* DIVIDER */
+hr {
+    border-color: #EAEAEA;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: #999999;
+    font-size: 12px;
+    padding: 25px 0 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# LOGIN / SIGNUP
+# --------------------------------------------------
 
 if not st.session_state.user_id:
 
     st.markdown("""
-    <div class="hero">
-        <div class="hero-icon">🛡️</div>
-        <h1>DOCUMENT AI</h1>
-        <p>
-            Intelligent Document Verification Platform
-            <br>
-            Secure. Smart. Reliable.
-        </p>
+    <div class="hero-section">
+        <h1>Document AI Verification System</h1>
+        <p>Smart document verification, intelligent analysis and secure document management.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    left, center, right = st.columns([1, 1.5, 1])
+    login_tab, signup_tab = st.tabs(["Login", "Create Account"])
 
-    with center:
+    with login_tab:
+        login_form()
 
-        st.markdown("## Welcome Back")
-        st.caption("Access your secure document workspace.")
-
-        login_tab, signup_tab = st.tabs(
-            ["🔐 LOGIN", "✨ CREATE ACCOUNT"]
-        )
-
-        with login_tab:
-            login_form()
-
-        with signup_tab:
-            signup_form()
+    with signup_tab:
+        signup_form()
 
     st.stop()
 
 
-# =====================================================
-# SIDEBAR NAVIGATION
-# =====================================================
+# --------------------------------------------------
+# SIDEBAR
+# --------------------------------------------------
 
 with st.sidebar:
 
     st.markdown("""
-    <div style="text-align:center; padding:20px 5px;">
-        <div class="hero-icon">🛡️</div>
-        <h2 style="font-size:23px;">DOCUMENT AI</h2>
-        <p style="font-size:11px;">
-            INTELLIGENT VERIFICATION
-        </p>
+    <div class="brand-box">
+        <h2>🛡️ DOCUMENT AI</h2>
+        <p>INTELLIGENT VERIFICATION SYSTEM</p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.divider()
+    st.markdown("### Navigation")
 
-    st.caption("MAIN MENU")
+    pages = {
+        "Dashboard": "📊",
+        "Verify Document": "📄",
+        "Ask AI": "🤖",
+        "Report History": "📁"
+    }
 
-    page = st.radio(
-        "Navigation",
-        [
-            "Dashboard",
-            "Verify Document",
-            "Ask AI",
-            "Report History"
-        ],
+    selected_page = st.radio(
+        "Go to",
+        list(pages.keys()),
+        index=list(pages.keys()).index(st.session_state.page),
+        format_func=lambda page: f"{pages[page]}  {page}",
         label_visibility="collapsed"
     )
 
+    st.session_state.page = selected_page
+
     st.divider()
 
-    st.caption("ACCOUNT DETAILS")
+    st.markdown("### Account")
 
-    st.write(st.session_state.user_email)
+    st.markdown(
+        f"""
+        <div class="custom-card">
+            <p style="font-size:12px;color:#888;margin-bottom:5px;">
+                LOGGED IN AS
+            </p>
+            <p style="font-size:14px;font-weight:700;color:#B71C1C;">
+                {st.session_state.user_email}
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-    if st.button("🚪 LOG OUT", use_container_width=True):
+    if st.button("🚪 Logout", use_container_width=True):
         logout()
         st.rerun()
 
+    st.markdown("""
+    <div class="footer">
+        Document AI v1.0<br>
+        Secure • Smart • Reliable
+    </div>
+    """, unsafe_allow_html=True)
 
-# =====================================================
-# PAGE HEADERS
-# =====================================================
 
-page_details = {
-    "Dashboard": (
-        "Dashboard Overview",
-        "Monitor your document verification performance.",
-        "📊"
-    ),
-    "Verify Document": (
-        "Document Verification",
-        "Upload, analyze and verify your documents.",
-        "📄"
-    ),
-    "Ask AI": (
-        "AI Assistant",
-        "Get intelligent assistance with your documents.",
-        "🤖"
-    ),
-    "Report History": (
-        "Verification History",
-        "Explore your previous document verification reports.",
-        "📁"
-    )
+# --------------------------------------------------
+# PAGE HEADER
+# --------------------------------------------------
+
+page_descriptions = {
+    "Dashboard": "Monitor document verification activity and system performance.",
+    "Verify Document": "Upload and analyze documents with intelligent verification.",
+    "Ask AI": "Interact with your AI assistant for document-related queries.",
+    "Report History": "Access your previous document verification reports."
 }
 
-title, subtitle, page_icon = page_details[page]
+page_icons = {
+    "Dashboard": "📊",
+    "Verify Document": "📄",
+    "Ask AI": "🤖",
+    "Report History": "📁"
+}
 
 st.markdown(
     f"""
     <div class="page-header">
-        <h1>{page_icon} {title}</h1>
-        <p>{subtitle}</p>
+        <h1>{page_icons[st.session_state.page]} {st.session_state.page}</h1>
+        <p>{page_descriptions[st.session_state.page]}</p>
     </div>
     """,
     unsafe_allow_html=True
 )
 
 
-# =====================================================
+# --------------------------------------------------
 # PAGE ROUTING
-# =====================================================
+# --------------------------------------------------
 
-if page == "Dashboard":
+if st.session_state.page == "Dashboard":
     show_dashboard()
 
-elif page == "Verify Document":
+elif st.session_state.page == "Verify Document":
     show_verification()
 
-elif page == "Ask AI":
+elif st.session_state.page == "Ask AI":
     show_assistant()
 
-elif page == "Report History":
+elif st.session_state.page == "Report History":
     show_history()
 
 
-# =====================================================
+# --------------------------------------------------
 # FOOTER
-# =====================================================
+# --------------------------------------------------
 
 st.markdown("""
-<div style="
-    text-align:center;
-    padding:25px 5px 5px 5px;
-    margin-top:35px;
-    border-top:1px solid #393939;
-">
-    <p style="font-size:12px; color:#A0A0A0;">
-        🛡️ DOCUMENT AI · INTELLIGENT DOCUMENT VERIFICATION
-    </p>
+<div class="footer">
+    © 2026 Document AI Verification System
+    | Powered by Artificial Intelligence
 </div>
 """, unsafe_allow_html=True)
+
 
