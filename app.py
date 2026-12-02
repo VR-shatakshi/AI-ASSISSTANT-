@@ -143,7 +143,7 @@ section[data-testid="stSidebar"] > div {
 
 /* SIDEBAR BRAND */
 .brand-box {
-    background: #171717;
+    background: #111111;
     border-radius: 25px;
     padding: 25px 15px;
     text-align: center;
@@ -152,7 +152,7 @@ section[data-testid="stSidebar"] > div {
 }
 
 .brand-box h2 {
-    color: #FFFFFF !important;
+    color: #111111 !important;
     font-size: 22px;
     margin: 0;
 }
