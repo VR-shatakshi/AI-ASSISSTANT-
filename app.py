@@ -88,7 +88,7 @@ html, body, [class*="css"] {
 
 .stApp {
     background: #111111;
-    color: #171717;
+    color: #000080;
 }
 
 .block-container {
