@@ -53,9 +53,9 @@ from pages.assistant import show_assistant
 from pages.history import show_history
 
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+# ==================================================
+# 1. PAGE CONFIGURATION
+# ==================================================
 
 st.set_page_config(
     page_title="DocuShield | AI Document Assistant",
@@ -65,115 +65,224 @@ st.set_page_config(
 )
 
 
-# --------------------------------------------------
-# CUSTOM CSS
-# --------------------------------------------------
+# ==================================================
+# 2. CUSTOM DESIGN AND CSS
+# ==================================================
 
 st.markdown("""
 <style>
 
-/* Main application */
+/* ---------- GLOBAL THEME ---------- */
+
 .stApp {
-    background-color: #f5f7fb;
-    color: #172033;
+    background-color: #F4F7FC;
+    color: #1E293B;
+    font-family: Arial, sans-serif;
 }
 
-/* Main content spacing */
 .block-container {
     padding: 2rem 2.5rem;
     max-width: 1400px;
 }
 
-/* Sidebar */
+/* ---------- HEADINGS ---------- */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #172554 !important;
+    font-weight: 700 !important;
+}
+
+.stMarkdown p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* ---------- SIDEBAR ---------- */
+
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #101c35, #172b4d);
+    background: linear-gradient(
+        180deg,
+        #172554 0%,
+        #1E3A5F 100%
+    );
 }
 
-[data-testid="stSidebar"] * {
-    color: #ffffff !important;
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {
+    color: #FFFFFF !important;
 }
 
-/* Sidebar radio buttons */
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #CBD5E1 !important;
+}
+
+/* ---------- SIDEBAR NAVIGATION ---------- */
+
 [data-testid="stSidebar"] [role="radiogroup"] {
-    gap: 10px;
+    gap: 8px;
 }
 
 [data-testid="stSidebar"] [role="radio"] {
-    background: rgba(255,255,255,0.06);
-    padding: 12px;
-    border-radius: 10px;
+    background-color: rgba(255,255,255,0.08);
+    border-radius: 9px;
+    padding: 11px;
     border: 1px solid transparent;
 }
 
 [data-testid="stSidebar"] [role="radio"]:hover {
-    background: rgba(255,255,255,0.14);
+    background-color: rgba(255,255,255,0.17);
 }
 
-/* Headings */
-h1, h2, h3 {
-    color: #172b4d !important;
-    font-weight: 700 !important;
-}
+/* ---------- BUTTONS ---------- */
 
-/* Buttons */
 .stButton > button {
-    background: #2563eb;
-    color: white;
+    background-color: #2563EB;
+    color: #FFFFFF !important;
     border: none;
     border-radius: 9px;
-    padding: 10px 20px;
+    padding: 10px 18px;
     font-weight: 600;
-    transition: 0.2s ease;
+    transition: all 0.2s ease;
+}
+
+.stButton > button p {
+    color: #FFFFFF !important;
 }
 
 .stButton > button:hover {
-    background: #1d4ed8;
-    color: white;
+    background-color: #1D4ED8;
+    color: #FFFFFF !important;
     border: none;
-    transform: translateY(-1px);
 }
 
-/* Inputs */
+/* ---------- INPUT FIELDS ---------- */
+
 .stTextInput input,
 .stTextArea textarea,
-.stSelectbox div[data-baseweb="select"] {
-    border-radius: 9px;
+.stNumberInput input {
+    background-color: #FFFFFF !important;
+    color: #172033 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
 }
 
-/* Tabs */
+.stTextInput label,
+.stTextArea label,
+.stSelectbox label,
+.stFileUploader label,
+.stNumberInput label {
+    color: #1E293B !important;
+    font-weight: 600 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748B !important;
+    opacity: 1 !important;
+}
+
+/* ---------- SELECT BOX ---------- */
+
+.stSelectbox div[data-baseweb="select"] {
+    background-color: #FFFFFF;
+    color: #172033;
+}
+
+/* ---------- TABS ---------- */
+
 .stTabs [data-baseweb="tab"] {
+    color: #334155 !important;
     font-weight: 600;
 }
 
-/* Dividers */
-hr {
-    border-color: #e2e8f0;
+.stTabs [aria-selected="true"] {
+    color: #2563EB !important;
 }
 
-/* Alerts */
+/* ---------- METRIC CARDS ---------- */
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #172554 !important;
+}
+
+/* ---------- FILE UPLOADER ---------- */
+
+[data-testid="stFileUploader"] {
+    background-color: #FFFFFF;
+    border: 1px dashed #94A3B8;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+/* ---------- ALERTS ---------- */
+
 [data-testid="stAlert"] {
     border-radius: 10px;
 }
 
-/* Sidebar captions */
-[data-testid="stSidebar"] .stCaption {
-    color: #cbd5e1 !important;
+/* ---------- TABLES ---------- */
+
+[data-testid="stDataFrame"] {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+/* ---------- DIVIDERS ---------- */
+
+hr {
+    border-color: #E2E8F0;
+}
+
+/* ---------- CHECKBOX ---------- */
+
+.stCheckbox label {
+    color: #334155 !important;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    visibility: hidden;
+}
+
+/* ---------- RESPONSIVE LAYOUT ---------- */
+
+@media screen and (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# DATABASE INITIALIZATION
-# --------------------------------------------------
+# ==================================================
+# 3. DATABASE INITIALIZATION
+# ==================================================
 
 init_db()
 
 
-# --------------------------------------------------
-# SESSION STATE
-# --------------------------------------------------
+# ==================================================
+# 4. SESSION STATE INITIALIZATION
+# ==================================================
 
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
@@ -182,33 +291,38 @@ if "user_email" not in st.session_state:
     st.session_state.user_email = None
 
 
-# --------------------------------------------------
-# LOGIN / SIGNUP PAGE
-# --------------------------------------------------
+# ==================================================
+# 5. LOGIN AND SIGNUP PAGE
+# ==================================================
 
 if not st.session_state.user_id:
 
     st.markdown(
-        "<h1 style='text-align:center;'>🛡️ DocuShield</h1>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "<p style='text-align:center;color:#64748b;'>"
-        "AI-Powered Document Verification Platform"
-        "</p>",
+        """
+        <div style="text-align:center; padding:20px 0;">
+            <h1 style="color:#172554; font-size:36px;">
+                🛡️ DocuShield
+            </h1>
+            <p style="color:#64748B; font-size:16px;">
+                AI-Powered Document Verification Platform
+            </p>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
     st.divider()
 
-    left, center, right = st.columns([1, 1.5, 1])
+    left_space, center, right_space = st.columns(
+        [1, 1.5, 1]
+    )
 
     with center:
 
-        st.markdown("### Welcome Back")
+        st.markdown("### Welcome to DocuShield")
+
         st.caption(
-            "Sign in or create an account to continue."
+            "Securely verify documents and get intelligent insights."
         )
 
         login_tab, signup_tab = st.tabs(
@@ -224,25 +338,32 @@ if not st.session_state.user_id:
     st.stop()
 
 
-# --------------------------------------------------
-# SIDEBAR NAVIGATION
-# --------------------------------------------------
+# ==================================================
+# 6. SIDEBAR
+# ==================================================
 
 with st.sidebar:
 
     st.markdown(
-        "<h2 style='color:white;'>🛡️ DocuShield</h2>",
+        """
+        <div style="padding:10px 0;">
+            <h2 style="color:white; margin-bottom:0;">
+                🛡️ DocuShield
+            </h2>
+            <p style="color:#CBD5E1; font-size:12px;">
+                AI DOCUMENT INTELLIGENCE
+            </p>
+        </div>
+        """,
         unsafe_allow_html=True
     )
-
-    st.caption("AI DOCUMENT INTELLIGENCE")
 
     st.divider()
 
     st.markdown("### Navigation")
 
     page = st.radio(
-        "Go to",
+        "Select Page",
         [
             "🏠 Dashboard",
             "📄 Verify Document",
@@ -268,9 +389,9 @@ with st.sidebar:
         st.rerun()
 
 
-# --------------------------------------------------
-# MAIN PAGE ROUTING
-# --------------------------------------------------
+# ==================================================
+# 7. MAIN PAGE ROUTING
+# ==================================================
 
 if page == "🏠 Dashboard":
 
@@ -287,4 +408,9 @@ elif page == "🤖 Ask AI":
 elif page == "📚 Report History":
 
     show_history()
+
+
+# ==================================================
+# END OF APPLICATION
+# ==================================================
 
