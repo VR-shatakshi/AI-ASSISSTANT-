@@ -43,7 +43,6 @@
 #     show_history()
 
 
-
 import streamlit as st
 import base64
 from pathlib import Path
@@ -56,7 +55,9 @@ from pages.assistant import show_assistant
 from pages.history import show_history
 
 
+# ==========================================
 # PAGE CONFIGURATION
+# ==========================================
 st.set_page_config(
     page_title="Document AI",
     page_icon="🛡️",
@@ -67,39 +68,44 @@ st.set_page_config(
 init_db()
 
 
+# ==========================================
 # LOAD BACKGROUND IMAGE
+# ==========================================
 BASE_DIR = Path(__file__).parent
 BACKGROUND_PATH = BASE_DIR / "assets" / "background.png"
 
-background_style = """
-background: linear-gradient(
-    rgba(210, 240, 255, 0.48),
-    rgba(210, 240, 255, 0.48)
-);
-"""
+background_style = "background-color: #D9F3FF;"
 
 if BACKGROUND_PATH.exists():
     with open(BACKGROUND_PATH, "rb") as image_file:
         encoded_image = base64.b64encode(
             image_file.read()
-        ).decode()
+        ).decode("utf-8")
 
     background_style = f"""
-    background-image:
-        linear-gradient(
-            rgba(210, 240, 255, 0.48),
-            rgba(210, 240, 255, 0.48)
-        ),
-        url("data:image/png;base64,{encoded_image}");
+        background-color: #D9F3FF;
+        background-image:
+            linear-gradient(
+                rgba(217, 243, 255, 0.12),
+                rgba(217, 243, 255, 0.12)
+            ),
+            url("data:image/png;base64,{encoded_image}");
 
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
     """
+else:
+    st.warning(
+        "Background image not found. "
+        "Please place background.png inside the assets folder."
+    )
 
 
+# ==========================================
 # SESSION STATE
+# ==========================================
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
 
@@ -110,11 +116,15 @@ if "page" not in st.session_state:
     st.session_state.page = "Dashboard"
 
 
-# DESIGN AND STYLING
+# ==========================================
+# CUSTOM CSS
+# ==========================================
 st.markdown(f"""
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url(
+'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap'
+);
 
 /* GLOBAL */
 html, body, [class*="css"] {{
@@ -126,7 +136,7 @@ html, body, [class*="css"] {{
     color: #000000 !important;
 }}
 
-/* MAIN CONTENT */
+/* MAIN CONTAINER */
 .block-container {{
     padding: 2rem 3rem;
     max-width: 1500px;
@@ -171,7 +181,7 @@ html, body, [class*="css"] {{
 
 /* SIDEBAR */
 section[data-testid="stSidebar"] {{
-    background: rgba(225, 245, 254, 0.96);
+    background: rgba(225, 245, 254, 0.97);
     border-right: 2px solid #81D4FA;
 }}
 
@@ -179,7 +189,7 @@ section[data-testid="stSidebar"] > div {{
     padding: 1.5rem 1rem;
 }}
 
-/* BRAND */
+/* BRAND BOX */
 .brand-box {{
     background: linear-gradient(135deg, #81D4FA, #29B6F6);
     border: 1px solid #0288D1;
@@ -203,7 +213,8 @@ section[data-testid="stSidebar"] > div {{
 }}
 
 /* SIDEBAR NAVIGATION */
-section[data-testid="stSidebar"] [data-testid="stRadio"] label {{
+section[data-testid="stSidebar"]
+[data-testid="stRadio"] label {{
     background: #FFFFFF;
     border: 1px solid #B3E5FC;
     padding: 12px 14px;
@@ -212,14 +223,15 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label {{
     transition: all 0.3s ease;
 }}
 
-section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
+section[data-testid="stSidebar"]
+[data-testid="stRadio"] label:hover {{
     border-color: #0288D1;
     background: #B3E5FC;
 }}
 
 /* PAGE HEADER */
 .page-header {{
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid #B3E5FC;
     border-left: 6px solid #0288D1;
     border-radius: 20px;
@@ -242,7 +254,7 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
 
 /* HERO SECTION */
 .hero-section {{
-    background: rgba(129, 212, 250, 0.94);
+    background: rgba(129, 212, 250, 0.96);
     border: 1px solid #29B6F6;
     border-radius: 28px;
     padding: 32px;
@@ -258,7 +270,7 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
 
 /* METRIC CARDS */
 div[data-testid="stMetric"] {{
-    background: rgba(255,255,255,0.95);
+    background: rgba(255,255,255,0.97);
     border: 1px solid #B3E5FC;
     border-radius: 25px;
     padding: 23px;
@@ -287,7 +299,7 @@ div[data-testid="stMetricValue"] {{
 
 /* CUSTOM CARDS */
 .custom-card {{
-    background: rgba(255,255,255,0.95);
+    background: rgba(255,255,255,0.97);
     border: 1px solid #B3E5FC;
     border-radius: 25px;
     padding: 25px;
@@ -302,7 +314,7 @@ div[data-testid="stMetricValue"] {{
     box-shadow: 0 12px 25px rgba(2,136,209,0.12);
 }}
 
-/* CIRCULAR ELEMENTS */
+/* CIRCULAR DASHBOARD ELEMENT */
 .circle-card {{
     width: 145px;
     height: 145px;
@@ -344,7 +356,7 @@ div[data-testid="stMetricValue"] {{
     box-shadow: 0 6px 18px rgba(2,136,209,0.20);
 }}
 
-/* INPUTS */
+/* INPUT FIELDS */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
@@ -370,7 +382,7 @@ div[data-testid="stMetricValue"] {{
 
 /* FILE UPLOADER */
 div[data-testid="stFileUploader"] {{
-    background: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,0.97);
     border: 2px dashed #0288D1;
     border-radius: 22px;
     padding: 20px;
@@ -401,7 +413,7 @@ div[data-testid="stDataFrame"] {{
 
 /* CHART */
 div[data-testid="stPlotlyChart"] {{
-    background: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,0.97);
     border: 1px solid #B3E5FC;
     border-radius: 22px;
     padding: 12px;
@@ -409,7 +421,7 @@ div[data-testid="stPlotlyChart"] {{
 
 /* CHAT */
 div[data-testid="stChatMessage"] {{
-    background: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,0.97);
     border: 1px solid #B3E5FC;
     border-radius: 20px;
     padding: 15px;
@@ -435,13 +447,18 @@ div[data-testid="stChatMessage"] {{
 """, unsafe_allow_html=True)
 
 
+# ==========================================
 # LOGIN AND SIGNUP
+# ==========================================
 if not st.session_state.user_id:
 
     st.markdown("""
     <div class="hero-section">
         <h1>🛡️ Document AI</h1>
-        <p>Intelligent Document Verification and Analysis Platform</p>
+        <p>
+            Intelligent Document Verification
+            and Analysis Platform
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -458,7 +475,9 @@ if not st.session_state.user_id:
     st.stop()
 
 
+# ==========================================
 # SIDEBAR
+# ==========================================
 with st.sidebar:
 
     st.markdown("""
@@ -496,10 +515,10 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="custom-card">
-            <p style="color:#000000;font-size:11px;">
+            <p style="font-size:11px;">
                 LOGGED IN AS
             </p>
-            <p style="color:#000000;font-weight:800;">
+            <p style="font-weight:800;">
                 {st.session_state.user_email}
             </p>
         </div>
@@ -512,7 +531,9 @@ with st.sidebar:
         st.rerun()
 
 
+# ==========================================
 # PAGE INFORMATION
+# ==========================================
 page_info = {
     "Dashboard": (
         "📊 Dashboard",
@@ -545,7 +566,9 @@ st.markdown(
 )
 
 
+# ==========================================
 # PAGE ROUTING
+# ==========================================
 if st.session_state.page == "Dashboard":
     show_dashboard()
 
@@ -559,9 +582,14 @@ elif st.session_state.page == "Report History":
     show_history()
 
 
+# ==========================================
 # FOOTER
+# ==========================================
 st.markdown("""
 <div class="footer">
     © 2026 Document AI | Intelligent Verification Platform
 </div>
 """, unsafe_allow_html=True)
+
+
+
